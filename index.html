@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>عروض العيد الوطني - ماركت النجوم</title>
+    <title>عروض العيد الوطني - ماركت النجوم | Al Nogoom Markt</title>
     <style>
         * {
             box-sizing: border-box;
@@ -15,6 +15,36 @@
             padding: 0;
             background-color: #f4f7f6;
             padding-bottom: 185px;
+        }
+
+        /* شريط اختيار اللغة في الأعلى */
+        .lang-bar {
+            background-color: #123e73;
+            padding: 8px 10px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .lang-btn {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: #dca331;
+            color: #123e73;
+            border-color: #dca331;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
         
         /* الترويسة والشعار المضغوط (25% من الشاشة) */
@@ -28,7 +58,7 @@
         .header img {
             width: auto;
             max-width: 85%;
-            max-height: 22vh; /* يأخذ حوالي 22% - 25% من ارتفاع شاشة الهاتف */
+            max-height: 22vh;
             height: auto;
             margin: 0 auto;
             display: block;
@@ -79,15 +109,25 @@
         }
         .news-ticker-text {
             display: inline-block;
-            padding-left: 100%;
             font-weight: bold;
             font-size: 0.88rem;
             color: #fdfbf7;
-            animation: tickerScroll 22s linear infinite;
         }
-        @keyframes tickerScroll {
+        html[dir="rtl"] .news-ticker-text {
+            padding-left: 100%;
+            animation: tickerScrollRTL 22s linear infinite;
+        }
+        html[dir="ltr"] .news-ticker-text {
+            padding-right: 100%;
+            animation: tickerScrollLTR 22s linear infinite;
+        }
+        @keyframes tickerScrollRTL {
             0% { transform: translateX(-100%); }
             100% { transform: translateX(100%); }
+        }
+        @keyframes tickerScrollLTR {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
         }
 
         /* شبكة العروض (3 عروض في كل صف) */
@@ -98,11 +138,13 @@
             margin: 18px 10px 8px;
             border-radius: 8px;
             font-size: 0.95rem;
-            border-right: 5px solid #dca331;
         }
+        html[dir="rtl"] .section-title { border-right: 5px solid #dca331; }
+        html[dir="ltr"] .section-title { border-left: 5px solid #dca331; }
+
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(3, 1fr); /* 3 أعمدة متساوية */
+            grid-template-columns: repeat(3, 1fr);
             gap: 6px;
             padding: 0 10px;
         }
@@ -148,7 +190,7 @@
             margin-bottom: 6px;
         }
         
-        /* أزرار التحكم بالكمية متناسبة مع الـ 3 أعمدة */
+        /* أزرار التحكم بالكمية */
         .qty-controls {
             display: flex;
             justify-content: space-between;
@@ -278,24 +320,31 @@
             padding: 10px 0;
             border-bottom: 1px dashed #ccc;
         }
-        .modal-item-name { font-size: 0.85rem; font-weight: bold; flex-grow: 1; padding-left: 10px; }
+        .modal-item-name { font-size: 0.85rem; font-weight: bold; flex-grow: 1; padding: 0 8px; }
         .modal-empty { text-align: center; color: #888; padding: 20px 0; font-weight: bold; font-size: 0.9rem;}
     </style>
 </head>
 <body>
 
+    <!-- أزرار تغيير اللغة -->
+    <div class="lang-bar">
+        <button class="lang-btn active" id="btn-ar" onclick="setLanguage('ar')">العربية 🇸🇾</button>
+        <button class="lang-btn" id="btn-de" onclick="setLanguage('de')">Deutsch 🇩🇪</button>
+        <button class="lang-btn" id="btn-tr" onclick="setLanguage('tr')">Türkçe 🇹🇷</button>
+    </div>
+
     <!-- الترويسة -->
     <div class="header">
         <img src="https://i.postimg.cc/Y0Ly19BV/IMG-5717.jpg" alt="غلاف ماركت النجوم">
-        <h1>ماركت <span>النجوم</span></h1>
-        <div class="info-box">⏰ يومياً من 10 صباحاً إلى 8 مساءً</div>
+        <h1 id="store-title">ماركت <span>النجوم</span></h1>
+        <div class="info-box" id="store-hours">⏰ يومياً من 10 صباحاً إلى 8 مساءً</div>
         <div class="info-box">📍 Landstraße 11a, 63939 Wörth am Main</div>
-        <a href="https://maps.app.goo.gl/qk8tGDsZNwhD27jPA?g_st=ic" class="btn-link map-btn" target="_blank">🗺️ للوصول عبر خرائط جوجل اضغط هنا</a>
-        <a href="https://g.page/r/CRuUlDZTn_aIEBI/review" class="btn-link review-btn" target="_blank">⭐ فضلاً قيّمنا بـ 5 نجوم على جوجل</a>
+        <a href="https://maps.app.goo.gl/qk8tGDsZNwhD27jPA?g_st=ic" class="btn-link map-btn" id="map-btn" target="_blank">🗺️ للوصول عبر خرائط جوجل اضغط هنا</a>
+        <a href="https://g.page/r/CRuUlDZTn_aIEBI/review" class="btn-link review-btn" id="review-btn" target="_blank">⭐ فضلاً قيّمنا بـ 5 نجوم على جوجل</a>
         
         <!-- الشريط الإخباري المتحرك -->
         <div class="news-ticker-container">
-            <div class="news-ticker-text">
+            <div class="news-ticker-text" id="ticker-text">
                 🎉 أهلاً بكم في ماركت النجوم.. هذه العروض المميزة بمناسبة العيد الوطني (حتى نفاد الكمية) ✨ &nbsp;&nbsp;|&nbsp;&nbsp; 🛒 يمكنكم اختيار طلباتكم وإرسال السلة مباشرة لهاتفنا عبر الواتساب لنجهزها أو نحجزها لكم فوراً! 📲
             </div>
         </div>
@@ -307,218 +356,288 @@
     <div class="sticky-footer">
         <div class="total-box" onclick="openModal()">
             <div class="total-box-text">
-                <span class="total-title">مجموع القائمة:</span>
-                <span class="total-subtitle">🛒 اضغط للمراجعة والتعديل</span>
+                <span class="total-title" id="total-title">مجموع القائمة:</span>
+                <span class="total-subtitle" id="total-subtitle">🛒 اضغط للمراجعة والتعديل</span>
             </div>
             <span class="total-amount" id="total-price">0.00 €</span>
         </div>
         
         <textarea id="special-requests" class="special-requests" placeholder="📝 طلبات خاصة أو غير موجودة بالعروض؟"></textarea>
         
-        <button class="submit-btn" onclick="sendWhatsApp()">💾 إرسال القائمة عبر واتساب للتجهيز / الحجز</button>
+        <button class="submit-btn" id="submit-btn" onclick="sendWhatsApp()">💾 إرسال القائمة عبر واتساب للتجهيز / الحجز</button>
     </div>
 
     <!-- نافذة المراجعة -->
     <div id="cartModal" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>🛒 مراجعة القائمة</h3>
+                <h3 id="modal-title">🛒 مراجعة القائمة</h3>
                 <button class="close-modal" onclick="closeModal()">×</button>
             </div>
             <div id="modal-items-list" class="modal-items"></div>
-            <button class="submit-btn" style="margin-top: 15px; background: #123e73;" onclick="closeModal()">إغلاق ومتابعة التسوق</button>
+            <button class="submit-btn" id="close-modal-btn" style="margin-top: 15px; background: #123e73;" onclick="closeModal()">إغلاق ومتابعة التسوق</button>
         </div>
     </div>
 
     <script>
-        // بيانات عروض العيد الوطني المعتمدة بالكامل
+        let currentLang = 'ar';
+
+        const uiTranslations = {
+            ar: {
+                dir: 'rtl',
+                title: 'ماركت <span>النجوم</span>',
+                hours: '⏰ يومياً من 10 صباحاً إلى 8 مساءً',
+                mapBtn: '🗺️ للوصول عبر خرائط جوجل اضغط هنا',
+                reviewBtn: '⭐ فضلاً قيّمنا بـ 5 نجوم على جوجل',
+                ticker: '🎉 أهلاً بكم في ماركت النجوم.. هذه العروض المميزة بمناسبة العيد الوطني (حتى نفاد الكمية) ✨ &nbsp;&nbsp;|&nbsp;&nbsp; 🛒 يمكنكم اختيار طلباتكم وإرسال السلة مباشرة لهاتفنا عبر الواتساب لنجهزها أو نحجزها لكم فوراً! 📲',
+                totalTitle: 'مجموع القائمة:',
+                totalSubtitle: '🛒 اضغط للمراجعة والتعديل',
+                placeholder: '📝 طلبات خاصة أو غير موجودة بالعروض؟',
+                submitBtn: '💾 إرسال القائمة عبر واتساب للتجهيز / الحجز',
+                modalTitle: '🛒 مراجعة القائمة',
+                closeModalBtn: 'إغلاق ومتابعة التسوق',
+                emptyCart: '🛒 السلة فارغة حالياً',
+                alertEmpty: 'الرجاء اختيار منتج أو كتابة طلب خاص أولاً!',
+                waHeader: '🛒 *قائمة مشترياتي (عروض العيد الوطني - ماركت النجوم):*\n\n',
+                waQty: 'العدد',
+                waPrice: 'السعر',
+                waSpecial: '📝 *طلبات خاصة:*',
+                waTotal: '💰 *المجموع النهائي:',
+                waFooter: '📅 أوقات الدوام: من 10 صباحاً لـ 8 مساءً\n⭐ لا تنسَ تقييمنا على جوجل!'
+            },
+            de: {
+                dir: 'ltr',
+                title: 'Al Nogoom <span>Markt</span>',
+                hours: '⏰ Täglich von 10:00 bis 20:00 Uhr',
+                mapBtn: '🗺️ Route über Google Maps starten',
+                reviewBtn: '⭐ Bitte bewerten Sie uns mit 5 Sternen auf Google',
+                ticker: '🎉 Willkommen im Al Nogoom Markt! Exklusive Angebote zum Nationalfeiertag (solange der Vorrat reicht) ✨ &nbsp;&nbsp;|&nbsp;&nbsp; 🛒 Wählen Sie Ihre Artikel aus und senden Sie den Warenkorb per WhatsApp zur sofortigen Vorbereitung oder Reservierung! 📲',
+                totalTitle: 'Gesamtsumme:',
+                totalSubtitle: '🛒 Tippen zum Prüfen & Bearbeiten',
+                placeholder: '📝 Sonderwünsche oder Artikel nicht in der Liste?',
+                submitBtn: '💾 Einkaufsliste per WhatsApp senden',
+                modalTitle: '🛒 Warenkorb prüfen',
+                closeModalBtn: 'Schließen & weiter einkaufen',
+                emptyCart: '🛒 Ihr Warenkorb ist derzeit leer',
+                alertEmpty: 'Bitte wählen Sie zuerst ein Produkt aus oder geben Sie einen Sonderwunsch ein!',
+                waHeader: '🛒 *Meine Einkaufsliste (Nationalfeiertag-Angebote - Al Nogoom Markt):*\n\n',
+                waQty: 'Menge',
+                waPrice: 'Preis',
+                waSpecial: '📝 *Sonderwünsche:*',
+                waTotal: '💰 *Gesamtsumme:',
+                waFooter: '📅 Öffnungszeiten: Täglich 10:00 - 20:00 Uhr\n⭐ Vergessen Sie nicht unsere Google-Bewertung!'
+            },
+            tr: {
+                dir: 'ltr',
+                title: 'Al Nogoom <span>Markt</span>',
+                hours: '⏰ Her gün 10:00 - 20:00 arası',
+                mapBtn: '🗺️ Google Haritalar ile Yol Tarifi Al',
+                reviewBtn: '⭐ Lütfen Google\'da bize 5 yıldız verin',
+                ticker: '🎉 Al Nogoom Markt\'a Hoş Geldiniz! Milli Bayram\'a özel dev indirimler (stoklarla sınırlıdır) ✨ &nbsp;&nbsp;|&nbsp;&nbsp; 🛒 Ürünlerinizi seçip sepetinizi WhatsApp üzerinden bize gönderin, hemen hazırlayalım veya ayıralım! 📲',
+                totalTitle: 'Toplam Tutar:',
+                totalSubtitle: '🛒 İncelemek ve düzenlemek için dokunun',
+                placeholder: '📝 Özel istekleriniz veya listede olmayan ürünler?',
+                submitBtn: '💾 Listeyi Hazırlık / Rezervasyon İçin WhatsApp\'a Gönder',
+                modalTitle: '🛒 Sepeti İncele',
+                closeModalBtn: 'Kapat ve Alışverişe Devam Et',
+                emptyCart: '🛒 Sepetiniz şu anda boş',
+                alertEmpty: 'Lütfen önce bir ürün seçin veya özel bir istek yazın!',
+                waHeader: '🛒 *Alışveriş Listem (Milli Bayram İndirimleri - Al Nogoom Markt):*\n\n',
+                waQty: 'Adet',
+                waPrice: 'Fiyat',
+                waSpecial: '📝 *Özel İstekler:*',
+                waTotal: '💰 *Genel Toplam:',
+                waFooter: '📅 Çalışma Saatleri: 10:00 - 20:00\n⭐ Bizi Google\'da değerlendirmeyi unutmayın!'
+            }
+        };
+
         const productsData = [
             {
-                section: "🔥 أقوى عروض العيد الوطني (الكمية محدودة)",
-                type: "عرض العيد",
+                section: { ar: "🔥 أقوى عروض العيد الوطني (الكمية محدودة)", de: "🔥 Top-Angebote zum Nationalfeiertag (Limitiert)", tr: "🔥 En Güçlü Milli Bayram İndirimleri (Sınırlı Stok)" },
+                type: { ar: "عرض العيد", de: "Top-Angebot", tr: "Bayram Fırsatı" },
                 items: [
-                    { id: "bf1", name: "بطانيات البابلز الفاخرة", price: 29.99 },
-                    { id: "bf2", name: "سجاد الفرزاتشي والراشيل (200×300 سم) ابتداءً من", price: 29.99 },
-                    { id: "bf3", name: "صدر ستانلس (وسط + كبير) قطعتين", price: 9.99 },
-                    { id: "bf4", name: "سمنة 4 لتر (السعد / الدرة / الأصيل)", price: 15.99 },
-                    { id: "bf5", name: "فول مدمس الشهية 400غ (8 علب)", price: 4.99 },
-                    { id: "bf6", name: "طرد فول مدمس الشهية كامل (24 علبة)", price: 11.99 },
-                    { id: "bf7", name: "رب البندورة الدرة 800غ (5 علب)", price: 9.99 },
-                    { id: "bf8", name: "مرتديلا سوومر 840غ (3 علب)", price: 9.99 },
-                    { id: "bf9", name: "ورق عنب فاكيوم الشهية 350غ (3 علب)", price: 9.99 },
-                    { id: "bf10", name: "ملوخية خير الشام 200غ (3 أكياس)", price: 4.99 },
-                    { id: "bf11", name: "ملوخية خيرات الشام سورية 400غ (2 كيس)", price: 9.99 },
-                    { id: "bf12", name: "ملوخية الشهية مكفولة 200غ (3 علب)", price: 9.99 },
-                    { id: "bf13", name: "خلطة فلافل 400غ داماس/شامينا/الأديب (2 حبة)", price: 4.99 },
-                    { id: "bf14", name: "مجمدات نسمة مشكّل (6 أكياس)", price: 9.99 },
-                    { id: "bf15", name: "كيس ناغتس أو شنيتزل (700غ)", price: 4.99 },
-                    { id: "bf16", name: "كيس قباقب أو كيس سمير (500غ)", price: 4.99 },
-                    { id: "bf17", name: "متة تاراغوي الجديدة (3 علب)", price: 4.99 },
-                    { id: "bf18", name: "متة خارطة (3 علب)", price: 5 },
-                    { id: "bf19", name: "قهوة الأديب 3بـ1 أو 2بـ1 (3 علب)", price: 9.99 },
-                    { id: "bf20", name: "قضامة بالسكر 500غ (3 أكياس)", price: 9.99 },
-                    { id: "bf21", name: "فحم ايسكاب / النسر / 27 / الزراق (3 علب)", price: 11.99 },
-                    { id: "bf22", name: "فحم ايسكاب / النسر / 27 / الزراق (4 علب)", price: 15 },
-                    { id: "bf23", name: "محارم معطرة سوفتلايف 100 قطعة (4 علب)", price: 9.99 },
-                    { id: "bf24", name: "أكياس فريزر للحمة والخضار (2 رول)", price: 1.00 }
+                    { id: "bf1", price: 29.99, name: { ar: "بطانيات البابلز الفاخرة", de: "Luxus Bubble-Decken", tr: "Lüks Kabarcıklı Battaniyeler" } },
+                    { id: "bf2", price: 29.99, name: { ar: "سجاد الفرزاتشي والراشيل (200×300 سم) ابتداءً من", de: "Versace & Raschel Teppiche (200×300 cm) ab", tr: "Versace & Raşel Halılar (200×300 cm) başlangıç" } },
+                    { id: "bf3", price: 9.99, name: { ar: "صدر ستانلس (وسط + كبير) قطعتين", de: "Edelstahl-Tablett Set (Mittel + Groß) 2-tlg.", tr: "Çelik Tepsi Seti (Orta + Büyük) 2'li" } },
+                    { id: "bf4", price: 15.99, name: { ar: "سمنة 4 لتر (السعد / الدرة / الأصيل)", de: "Butterschmalz / Ghee 4L (Al Saad / Durra / Al Aseel)", tr: "4 Litre Sade Yağ (Al Saad / Durra / Al Aseel)" } },
+                    { id: "bf5", price: 4.99, name: { ar: "فول مدمس الشهية 400غ (8 علب)", de: "Al Shahia Ful Medames 400g (8 Dosen)", tr: "Al Shahia Haşlanmış Bakla / Ful 400g (8 Kutu)" } },
+                    { id: "bf6", price: 11.99, name: { ar: "طرد فول مدمس الشهية كامل (24 علبة)", de: "Al Shahia Ful Medames Karton (24 Dosen)", tr: "Al Shahia Ful Tam Koli (24 Kutu)" } },
+                    { id: "bf7", price: 9.99, name: { ar: "رب البندورة الدرة 800غ (5 علب)", de: "Durra Tomatenmark 800g (5 Dosen)", tr: "Durra Domates Salçası 800g (5 Kutu)" } },
+                    { id: "bf8", price: 9.99, name: { ar: "مرتديلا سوومر 840غ (3 علب)", de: "Soomer Mortadella 840g (3 Dosen)", tr: "Soomer Salam / Mortadella 840g (3 Kutu)" } },
+                    { id: "bf9", price: 9.99, name: { ar: "ورق عنب فاكيوم الشهية 350غ (3 علب)", de: "Al Shahia Weinblätter Vakuum 350g (3 Gläser)", tr: "Al Shahia Vakumlu Asma Yaprağı 350g (3 Kutu)" } },
+                    { id: "bf10", price: 4.99, name: { ar: "ملوخية خير الشام 200غ (3 أكياس)", de: "Khair Al Sham Mulukhiyah 200g (3 Packungen)", tr: "Khair Al Sham Müluhiye 200g (3 Paket)" } },
+                    { id: "bf11", price: 9.99, name: { ar: "ملوخية خيرات الشام سورية 400غ (2 كيس)", de: "Khairat Al Sham Mulukhiyah 400g (2 Packungen)", tr: "Khairat Al Sham Suriye Müluhiyesi 400g (2 Paket)" } },
+                    { id: "bf12", price: 9.99, name: { ar: "ملوخية الشهية مكفولة 200غ (3 علب)", de: "Al Shahia Mulukhiyah 200g (3 Dosen)", tr: "Al Shahia Garantili Müluhiye 200g (3 Kutu)" } },
+                    { id: "bf13", price: 4.99, name: { ar: "خلطة فلافل 400غ داماس/شامينا/الأديب (2 حبة)", de: "Falafel-Mix 400g Damas/Shamina/Al Adeeb (2 Stk.)", tr: "Falafel Karışımı 400g Damas/Shamina/Al Adeeb (2 Adet)" } },
+                    { id: "bf14", price: 9.99, name: { ar: "مجمدات نسمة مشكّل (6 أكياس)", de: "Nesma Tiefkühlgemüse Mix (6 Packungen)", tr: "Nesma Dondurulmuş Sebze Karışık (6 Paket)" } },
+                    { id: "bf15", price: 4.99, name: { ar: "كيس ناغتس أو شنيتزل (700غ)", de: "Hähnchen Nuggets oder Schnitzel (700g)", tr: "Tavuk Nugget veya Şinitzel Paketi (700g)" } },
+                    { id: "bf16", price: 4.99, name: { ar: "كيس قباقب أو كيس سمير (500غ)", de: "Kabakib oder Samir Knabbergebäck (500g)", tr: "Kabakib veya Samir Çerez Paketi (500g)" } },
+                    { id: "bf17", price: 4.99, name: { ar: "متة تاراغوي الجديدة (3 علب)", de: "Taragui Mate Tee Neu (3 Packungen)", tr: "Yeni Taragui Mate Çayı (3 Kutu)" } },
+                    { id: "bf18", price: 5, name: { ar: "متة خارطة (3 علب)", de: "Kharta Mate Tee (3 Packungen)", tr: "Kharta Mate Çayı (3 Kutu)" } },
+                    { id: "bf19", price: 9.99, name: { ar: "قهوة الأديب 3بـ1 أو 2بـ1 (3 علب)", de: "Al Adeeb Kaffee 3in1 oder 2in1 (3 Boxen)", tr: "Al Adeeb Kahve 3'ü 1 veya 2'si 1 Arada (3 Kutu)" } },
+                    { id: "bf20", price: 9.99, name: { ar: "قضامة بالسكر 500غ (3 أكياس)", de: "Zucker-Kichererbsen 500g (3 Packungen)", tr: "Şekerli Leblebi 500g (3 Paket)" } },
+                    { id: "bf21", price: 11.99, name: { ar: "فحم ايسكاب / النسر / 27 / الزراق (3 علب)", de: "Shisha- & Grillkohle Iskab/27/Zarrak (3 Boxen)", tr: "Nargile & Mangal Kömürü Iskab/27/Zarrak (3 Kutu)" } },
+                    { id: "bf22", price: 15, name: { ar: "فحم ايسكاب / النسر / 27 / الزراق (4 علب)", de: "Shisha- & Grillkohle Iskab/27/Zarrak (4 Boxen)", tr: "Nargile & Mangal Kömürü Iskab/27/Zarrak (4 Kutu)" } },
+                    { id: "bf23", price: 9.99, name: { ar: "محارم معطرة سوفتلايف 100 قطعة (4 علب)", de: "Softlife Feuchttücher 100 Stk. (4 Packungen)", tr: "Softlife Islak Mendil 100'lü (4 Paket)" } },
+                    { id: "bf24", price: 1.00, name: { ar: "أكياس فريزر للحمة والخضار (2 رول)", de: "Gefrierbeutel für Fleisch & Gemüse (2 Rollen)", tr: "Et ve Sebze Buzdolabı Poşeti (2 Rulo)" } }
                 ]
             },
             {
-                section: "🍚 قسم الأرز، الحبوب، والمعكرونة",
-                type: "أرز وحبوب",
+                section: { ar: "🍚 قسم الأرز، الحبوب، والمعكرونة", de: "🍚 Reis, Hülsenfrüchte & Nudeln", tr: "🍚 Pirinç, Bakliyat ve Makarna Reyonu" },
+                type: { ar: "أرز وحبوب", de: "Reis & Nudeln", tr: "Pirinç & Bakliyat" },
                 items: [
-                    { id: "r1", name: "رز بسمتي هابو / طيبة / العائلة / دانة (1 كيس)", price: 10 },
-                    { id: "r2", name: "رز مصري معدنلي / الريان 5 كغ (1 كيس)", price: 9 },
-                    { id: "r3", name: "رز مصري الشهية (1 كيس)", price: 7 },
-                    { id: "r4", name: "برغل خشن/وسط/ناعم/بني الدرة/شعيرية (3 أكياس)", price: 5 },
-                    { id: "r5", name: "شعيرية هابو (3 أكياس)", price: 5 },
-                    { id: "r6", name: "حمص حب / فاصولية حب 1 كغ (2 كيس)", price: 5 },
-                    { id: "r7", name: "عدس / كسكس (3 أكياس)", price: 5 },
-                    { id: "r8", name: "شعيرية تركية 1 كغ (3 أكياس)", price: 5 },
-                    { id: "r9", name: "شعيرية تركية 0.5 كغ (6 أكياس)", price: 5 },
-                    { id: "r10", name: "معكرونة هابو (6 أكياس)", price: 5 },
-                    { id: "r11", name: "معكرونة إيراني (5 علب)", price: 10 },
-                    { id: "r12", name: "خلطة فلافل البستان 200غ (3 علب)", price: 5 },
-                    { id: "r13", name: "كرتونة إندومي (1 كرتونة)", price: 12 }
+                    { id: "r1", price: 10, name: { ar: "رز بسمتي هابو / طيبة / العائلة / دانة (1 كيس)", de: "Basmati Reis Habo / Tiba / Al Aila / Dana (1 Sack)", tr: "Basmati Pirinç Habo / Tiba / Al Aila / Dana (1 Paket)" } },
+                    { id: "r2", price: 9, name: { ar: "رز مصري معدنلي / الريان 5 كغ (1 كيس)", de: "Ägyptischer Reis Madenli / Al Rayan 5kg (1 Sack)", tr: "Mısır Pirinci Madenli / Al Rayan 5 kg (1 Paket)" } },
+                    { id: "r3", price: 7, name: { ar: "رز مصري الشهية (1 كيس)", de: "Al Shahia Ägyptischer Reis (1 Sack)", tr: "Al Shahia Mısır Pirinci (1 Paket)" } },
+                    { id: "r4", price: 5, name: { ar: "برغل خشن/وسط/ناعم/بني الدرة/شعيرية (3 أكياس)", de: "Durra Bulgur alle Sorten (3 Packungen)", tr: "Durra Bulgur Tüm Çeşitler (3 Paket)" } },
+                    { id: "r5", price: 5, name: { ar: "شعيرية هابو (3 أكياس)", de: "Habo Fadennudeln (3 Packungen)", tr: "Habo Şehriye (3 Paket)" } },
+                    { id: "r6", price: 5, name: { ar: "حمص حب / فاصولية حب 1 كغ (2 كيس)", de: "Kichererbsen / Weiße Bohnen 1kg (2 Packungen)", tr: "Kuru Nohut / Kuru Fasulye 1 kg (2 Paket)" } },
+                    { id: "r7", price: 5, name: { ar: "عدس / كسكس (3 أكياس)", de: "Linsen / Couscous (3 Packungen)", tr: "Mercimek / Kuskus (3 Paket)" } },
+                    { id: "r8", price: 5, name: { ar: "شعيرية تركية 1 كغ (3 أكياس)", de: "Türkische Fadennudeln 1kg (3 Packungen)", tr: "Türk Şehriyesi 1 kg (3 Paket)" } },
+                    { id: "r9", price: 5, name: { ar: "شعيرية تركية 0.5 كغ (6 أكياس)", de: "Türkische Fadennudeln 0,5kg (6 Packungen)", tr: "Türk Şehriyesi 0.5 kg (6 Paket)" } },
+                    { id: "r10", price: 5, name: { ar: "معكرونة هابو (6 أكياس)", de: "Habo Nudeln / Pasta (6 Packungen)", tr: "Habo Makarna (6 Paket)" } },
+                    { id: "r11", price: 10, name: { ar: "معكرونة إيراني (5 علب)", de: "Iranische Nudeln (5 Packungen)", tr: "İran Makarnası (5 Kutu)" } },
+                    { id: "r12", price: 5, name: { ar: "خلطة فلافل البستان 200غ (3 علب)", de: "Al Bustan Falafel-Mix 200g (3 Packungen)", tr: "Al Bustan Falafel Karışımı 200g (3 Kutu)" } },
+                    { id: "r13", price: 12, name: { ar: "كرتونة إندومي (1 كرتونة)", de: "Indomie Instant-Nudeln (1 Karton)", tr: "İndomie Noodle Kolisi (1 Koli)" } }
                 ]
             },
             {
-                section: "🧀 الأجبان، البيض، والمجمدات",
-                type: "أجبان وبيض",
+                section: { ar: "🧀 الأجبان، البيض، والمجمدات", de: "🧀 Käse, Eier & Tiefkühlkost", tr: "🧀 Peynir, Yumurta ve Dondurulmuş Ürünler" },
+                type: { ar: "أجبان وبيض", de: "Käse & Eier", tr: "Peynir & Yumurta" },
                 items: [
-                    { id: "c1", name: "جبنة الدانة جدل 400غ (1 علبة)", price: 4 },
-                    { id: "c2", name: "جبنة الدانة خيوط 400غ (1 علبة)", price: 4 },
-                    { id: "c3", name: "طبق بيض قياس M", price: 5 },
-                    { id: "c4", name: "بامية مجمدة 750غ (3 أكياس)", price: 10 }
+                    { id: "c1", price: 4, name: { ar: "جبنة الدانة جدل 400غ (1 علبة)", de: "Al Dana Zopfkäse 400g (1 Packung)", tr: "Al Dana Örgü Peynir 400g (1 Kutu)" } },
+                    { id: "c2", price: 4, name: { ar: "جبنة الدانة خيوط 400غ (1 علبة)", de: "Al Dana Fadenkäse 400g (1 Packung)", tr: "Al Dana Tel Peynir 400g (1 Kutu)" } },
+                    { id: "c3", price: 5, name: { ar: "طبق بيض قياس M", de: "Eier Palette Größe M", tr: "M Boy Yumurta Kolisi" } },
+                    { id: "c4", price: 10, name: { ar: "بامية مجمدة 750غ (3 أكياس)", de: "Tiefkühl-Okra 750g (3 Packungen)", tr: "Dondurulmuş Bamya 750g (3 Paket)" } }
                 ]
             },
             {
-                section: "🛢️ الزيوت والسمنة",
-                type: "زيوت وسمنة",
+                section: { ar: "🛢️ الزيوت والسمنة", de: "🛢️ Öle & Butterschmalz (Ghee)", tr: "🛢️ Sıvı Yağlar ve Sade Yağlar" },
+                type: { ar: "زيوت وسمنة", de: "Öl & Ghee", tr: "Yağ Çeşitleri" },
                 items: [
-                    { id: "o1", name: "سمنة هنا مصرية 1 كغ (1 علبة)", price: 5 },
-                    { id: "o2", name: "سمنة السعد أو الدرة (1 لتر)", price: 5 },
-                    { id: "o3", name: "سمنة السعد أو الدرة (2 لتر)", price: 9 },
-                    { id: "o4", name: "سمنة الأصيل (1 لتر)", price: 6 },
-                    { id: "o5", name: "سمنة الأصيل (2 لتر)", price: 11 },
-                    { id: "o6", name: "سمنة خانم 1 كغ (1 علبة)", price: 13 },
-                    { id: "o7", name: "سمنة خانم 1 كغ (2 علبة)", price: 25 },
-                    { id: "o8", name: "زيت زيتون الفصول الأربعة (1 قنينة)", price: 8.99 },
-                    { id: "o9", name: "زيت زيتون هابو (1 قنينة)", price: 8 }
+                    { id: "o1", price: 5, name: { ar: "سمنة هنا مصرية 1 كغ (1 علبة)", de: "Hana Ägyptisches Ghee 1kg (1 Dose)", tr: "Hana Mısır Sade Yağı 1 kg (1 Kutu)" } },
+                    { id: "o2", price: 5, name: { ar: "سمنة السعد أو الدرة (1 لتر)", de: "Al Saad oder Durra Ghee (1 Liter)", tr: "Al Saad veya Durra Sade Yağ (1 Litre)" } },
+                    { id: "o3", price: 9, name: { ar: "سمنة السعد أو الدرة (2 لتر)", de: "Al Saad oder Durra Ghee (2 Liter)", tr: "Al Saad veya Durra Sade Yağ (2 Litre)" } },
+                    { id: "o4", price: 6, name: { ar: "سمنة الأصيل (1 لتر)", de: "Al Aseel Ghee (1 Liter)", tr: "Al Aseel Sade Yağ (1 Litre)" } },
+                    { id: "o5", price: 11, name: { ar: "سمنة الأصيل (2 لتر)", de: "Al Aseel Ghee (2 Liter)", tr: "Al Aseel Sade Yağ (2 Litre)" } },
+                    { id: "o6", price: 13, name: { ar: "سمنة خانم 1 كغ (1 علبة)", de: "Khanum Butter Ghee 1kg (1 Dose)", tr: "Khanum Sade Yağ 1 kg (1 Kutu)" } },
+                    { id: "o7", price: 25, name: { ar: "سمنة خانم 1 كغ (2 علبة)", de: "Khanum Butter Ghee 1kg (2 Dosen)", tr: "Khanum Sade Yağ 1 kg (2 Kutu)" } },
+                    { id: "o8", price: 8.99, name: { ar: "زيت زيتون الفصول الأربعة (1 قنينة)", de: "Al Fusool Olivenöl (1 Flasche)", tr: "Dört Mevsim Zeytinyağı (1 Şişe)" } },
+                    { id: "o9", price: 8, name: { ar: "زيت زيتون هابو (1 قنينة)", de: "Habo Olivenöl (1 Flasche)", tr: "Habo Zeytinyağı (1 Şişe)" } }
                 ]
             },
             {
-                section: "🫒 قسم الزيتون والمخللات",
-                type: "زيتون ومخلل",
+                section: { ar: "🫒 قسم الزيتون والمخللات", de: "🫒 Oliven & Eingelegtes (Pickles)", tr: "🫒 Zeytin ve Turşu Reyonu" },
+                type: { ar: "زيتون ومخلل", de: "Oliven & Pickles", tr: "Zeytin & Turşu" },
                 items: [
-                    { id: "v1", name: "زيتون أخضر خيرات الشام 2 كغ (1 سطل)", price: 9.99 },
-                    { id: "v2", name: "زيتون الفصول أسود كلاماتا 1 كغ (2 علبة)", price: 10 },
-                    { id: "v3", name: "زيتون الفصول كلاماتا أو محشي 600غ (2 علبة)", price: 5 },
-                    { id: "v4", name: "زيتون الفصول 600غ (4 علب)", price: 10 },
-                    { id: "v5", name: "سلطة زيتون درة 675غ (3 علب)", price: 10 },
-                    { id: "v6", name: "سلطة زيتون درة 325غ (2 علبة)", price: 5 },
-                    { id: "v7", name: "زيتون الدرة أخضر 1.3 كغ (2 مرطبان)", price: 10 },
-                    { id: "v8", name: "زيتون أخضر 2.8 كغ (1 سطل)", price: 10 },
-                    { id: "v9", name: "زيتون أخضر شمسين أو داماس 1 كغ (3 علب)", price: 10 },
-                    { id: "v10", name: "زيتون شهية سطل أخضر حد 1.5 كغ", price: 8 },
-                    { id: "v11", name: "زيتون الشهية سطل أسود عطون 1.5 كغ", price: 9 },
-                    { id: "v12", name: "مخللات حجم كبير 2800غ (1 مرطبان)", price: 5 },
-                    { id: "v13", name: "مخللات حجم وسط 1 كغ (3 مرطبانات)", price: 10 },
-                    { id: "v14", name: "مخللات حجم صغير (5 مرطبانات)", price: 10 }
+                    { id: "v1", price: 9.99, name: { ar: "زيتون أخضر خيرات الشام 2 كغ (1 سطل)", de: "Khairat Al Sham Grüne Oliven 2kg (1 Eimer)", tr: "Khairat Al Sham Yeşil Zeytin 2 kg (1 Kova)" } },
+                    { id: "v2", price: 10, name: { ar: "زيتون الفصول أسود كلاماتا 1 كغ (2 علبة)", de: "Al Fusool Kalamata Oliven 1kg (2 Dosen)", tr: "Al Fusool Siyah Kalamata Zeytin 1 kg (2 Kutu)" } },
+                    { id: "v3", price: 5, name: { ar: "زيتون الفصول كلاماتا أو محشي 600غ (2 علبة)", de: "Al Fusool Kalamata/Gefüllt 600g (2 Dosen)", tr: "Al Fusool Kalamata/Dolgulu Zeytin 600g (2 Kutu)" } },
+                    { id: "v4", price: 10, name: { ar: "زيتون الفصول 600غ (4 علب)", de: "Al Fusool Oliven 600g (4 Dosen)", tr: "Al Fusool Zeytin 600g (4 Kutu)" } },
+                    { id: "v5", price: 10, name: { ar: "سلطة زيتون درة 675غ (3 علب)", de: "Durra Olivensalat 675g (3 Dosen)", tr: "Durra Zeytin Salatası 675g (3 Kutu)" } },
+                    { id: "v6", price: 5, name: { ar: "سلطة زيتون درة 325غ (2 علبة)", de: "Durra Olivensalat 325g (2 Dosen)", tr: "Durra Zeytin Salatası 325g (2 Kutu)" } },
+                    { id: "v7", price: 10, name: { ar: "زيتون الدرة أخضر 1.3 كغ (2 مرطبان)", de: "Durra Grüne Oliven 1,3kg (2 Gläser)", tr: "Durra Yeşil Zeytin 1.3 kg (2 Kavanoz)" } },
+                    { id: "v8", price: 10, name: { ar: "زيتون أخضر 2.8 كغ (1 سطل)", de: "Grüne Oliven 2,8kg (1 Eimer)", tr: "Yeşil Zeytin 2.8 kg (1 Kova)" } },
+                    { id: "v9", price: 10, name: { ar: "زيتون أخضر شمسين أو داماس 1 كغ (3 علب)", de: "Shamsin/Damas Grüne Oliven 1kg (3 Dosen)", tr: "Shamsin/Damas Yeşil Zeytin 1 kg (3 Kutu)" } },
+                    { id: "v10", price: 8, name: { ar: "زيتون شهية سطل أخضر حد 1.5 كغ", de: "Al Shahia Scharfe Grüne Oliven 1,5kg Eimer", tr: "Al Shahia Acılı Yeşil Zeytin 1.5 kg Kova" } },
+                    { id: "v11", price: 9, name: { ar: "زيتون الشهية سطل أسود عطون 1.5 كغ", de: "Al Shahia Schwarze Oliven 1,5kg Eimer", tr: "Al Shahia Sele Siyah Zeytin 1.5 kg Kova" } },
+                    { id: "v12", price: 5, name: { ar: "مخللات حجم كبير 2800غ (1 مرطبان)", de: "Mixed Pickles Groß 2800g (1 Glas)", tr: "Büyük Boy Turşu 2800g (1 Kavanoz)" } },
+                    { id: "v13", price: 10, name: { ar: "مخللات حجم وسط 1 كغ (3 مرطبانات)", de: "Mixed Pickles Mittel 1kg (3 Gläser)", tr: "Orta Boy Turşu 1 kg (3 Kavanoz)" } },
+                    { id: "v14", price: 10, name: { ar: "مخللات حجم صغير (5 مرطبانات)", de: "Mixed Pickles Klein (5 Gläser)", tr: "Küçük Boy Turşu (5 Kavanoz)" } }
                 ]
             },
             {
-                section: "🥩 المرتديلا، الطحينة، والصلصات",
-                type: "مرتديلا وصلصات",
+                section: { ar: "🥩 المرتديلا، الطحينة، والصلصات", de: "🥩 Mortadella, Tahini & Soßen", tr: "🥩 Salam, Tahin ve Soslar" },
+                type: { ar: "مرتديلا وصلصات", de: "Wurst & Soßen", tr: "Salam & Sos" },
                 items: [
-                    { id: "m1", name: "مرتديلا الراعي 840غ (2 علبة)", price: 9 },
-                    { id: "m2", name: "مرتديلا الراعي 380غ (5 علب)", price: 10 },
-                    { id: "m3", name: "مرتديلا الراعي 200غ (4 علب)", price: 5 },
-                    { id: "m4", name: "مرتديلا زوان أو هنا 850غ (2 علبة)", price: 10 },
-                    { id: "m5", name: "مرتديلا هنا 840غ (2 علبة)", price: 10 },
-                    { id: "m6", name: "مرتديلا سومر 340غ (5 علب)", price: 10 },
-                    { id: "m7", name: "مرتديلا هنا مدور 200غ (4 علب)", price: 5 },
-                    { id: "m8", name: "مرتديلا هنا 340غ (2 علبة)", price: 5 },
-                    { id: "m9", name: "طحينة الفصول الأربعة / داماس 400غ (3 علب)", price: 5 },
-                    { id: "m10", name: "طحينة الشهية 800غ (2 علبة)", price: 10 },
-                    { id: "m11", name: "حلاوة الدرة 700غ (1 علبة)", price: 5 },
-                    { id: "m12", name: "حمص ناعم الكسيح (3 علب)", price: 10 },
-                    { id: "m13", name: "حمص بالطحينة داماس / شتورة (4 علب)", price: 5 },
-                    { id: "m14", name: "دبس رمان درة صغير (3 قناني)", price: 5 },
-                    { id: "m15", name: "شطة رنا كبير (2 حبة)", price: 5 },
-                    { id: "m16", name: "شطة رنا وسط (4 حبات)", price: 5 },
-                    { id: "m17", name: "شطة رنا صغير (6 حبات)", price: 5 },
-                    { id: "m18", name: "شطة الفصول الأربعة وسط (5 حبات)", price: 5 },
-                    { id: "m19", name: "شطة الفصول الأربعة صغير (2 حبة)", price: 1 }
+                    { id: "m1", price: 9, name: { ar: "مرتديلا الراعي 840غ (2 علبة)", de: "Al Rai Mortadella 840g (2 Dosen)", tr: "Al Rai Salam 840g (2 Kutu)" } },
+                    { id: "m2", price: 10, name: { ar: "مرتديلا الراعي 380غ (5 علب)", de: "Al Rai Mortadella 380g (5 Dosen)", tr: "Al Rai Salam 380g (5 Kutu)" } },
+                    { id: "m3", price: 5, name: { ar: "مرتديلا الراعي 200غ (4 علب)", de: "Al Rai Mortadella 200g (4 Dosen)", tr: "Al Rai Salam 200g (4 Kutu)" } },
+                    { id: "m4", price: 10, name: { ar: "مرتديلا زوان أو هنا 850غ (2 علبة)", de: "Zwan oder Hana Mortadella 850g (2 Stk.)", tr: "Zwan veya Hana Salam 850g (2 Adet)" } },
+                    { id: "m5", price: 10, name: { ar: "مرتديلا هنا 840غ (2 علبة)", de: "Hana Mortadella 840g (2 Stk.)", tr: "Hana Salam 840g (2 Adet)" } },
+                    { id: "m6", price: 10, name: { ar: "مرتديلا سومر 340غ (5 علب)", de: "Soomer Mortadella 340g (5 Dosen)", tr: "Soomer Salam 340g (5 Kutu)" } },
+                    { id: "m7", price: 5, name: { ar: "مرتديلا هنا مدور 200غ (4 علب)", de: "Hana Runde Mortadella 200g (4 Dosen)", tr: "Hana Yuvarlak Salam 200g (4 Kutu)" } },
+                    { id: "m8", price: 5, name: { ar: "مرتديلا هنا 340غ (2 علبة)", de: "Hana Mortadella 340g (2 Dosen)", tr: "Hana Salam 340g (2 Kutu)" } },
+                    { id: "m9", price: 5, name: { ar: "طحينة الفصول الأربعة / داماس 400غ (3 علب)", de: "Al Fusool / Damas Tahini 400g (3 Dosen)", tr: "Dört Mevsim / Damas Tahin 400g (3 Kutu)" } },
+                    { id: "m10", price: 10, name: { ar: "طحينة الشهية 800غ (2 علبة)", de: "Al Shahia Tahini 800g (2 Dosen)", tr: "Al Shahia Tahin 800g (2 Kutu)" } },
+                    { id: "m11", price: 5, name: { ar: "حلاوة الدرة 700غ (1 علبة)", de: "Durra Halawa 700g (1 Dose)", tr: "Durra Helva 700g (1 Kutu)" } },
+                    { id: "m12", price: 10, name: { ar: "حمص ناعم الكسيح (3 علب)", de: "Kasih Cremiger Hummus (3 Dosen)", tr: "Kasih Süzme Humus (3 Kutu)" } },
+                    { id: "m13", price: 5, name: { ar: "حمص بالطحينة داماس / شتورة (4 علب)", de: "Damas / Chtoura Hummus (4 Dosen)", tr: "Damas / Chtoura Tahinli Humus (4 Kutu)" } },
+                    { id: "m14", price: 5, name: { ar: "دبس رمان درة صغير (3 قناني)", de: "Durra Granatapfelsirup Klein (3 Flaschen)", tr: "Durra Nar Ekşisi Küçük (3 Şişe)" } },
+                    { id: "m15", price: 5, name: { ar: "شطة رنا كبير (2 حبة)", de: "Rana Scharfe Soße Groß (2 Flaschen)", tr: "Rana Acı Sos Büyük (2 Adet)" } },
+                    { id: "m16", price: 5, name: { ar: "شطة رنا وسط (4 حبات)", de: "Rana Scharfe Soße Mittel (4 Flaschen)", tr: "Rana Acı Sos Orta (4 Adet)" } },
+                    { id: "m17", price: 5, name: { ar: "شطة رنا صغير (6 حبات)", de: "Rana Scharfe Soße Klein (6 Flaschen)", tr: "Rana Acı Sos Küçük (6 Adet)" } },
+                    { id: "m18", price: 5, name: { ar: "شطة الفصول الأربعة وسط (5 حبات)", de: "Al Fusool Chili-Soße Mittel (5 Flaschen)", tr: "Dört Mevsim Acı Sos Orta (5 Adet)" } },
+                    { id: "m19", price: 1, name: { ar: "شطة الفصول الأربعة صغير (2 حبة)", de: "Al Fusool Chili-Soße Klein (2 Flaschen)", tr: "Dört Mevsim Acı Sos Küçük (2 Adet)" } }
                 ]
             },
             {
-                section: "🥫 المعلبات، البقوليات، والبهارات",
-                type: "معلبات وبهار",
+                section: { ar: "🥫 المعلبات، البقوليات، والبهارات", de: "🥫 Konserven, Hülsenfrüchte & Gewürze", tr: "🥫 Konserveler, Bakliyat ve Baharatlar" },
+                type: { ar: "معلبات وبهار", de: "Konserven", tr: "Konserve & Baharat" },
                 items: [
-                    { id: "f1", name: "تشكيلة محاشي معلبة الشهية (3 علب)", price: 5 },
-                    { id: "f2", name: "تونة كافة الأنواع (4 علب)", price: 5 },
-                    { id: "f3", name: "سردين (6 علب)", price: 5 },
-                    { id: "f4", name: "حمص وفول الدرة (6 علب)", price: 5 },
-                    { id: "f5", name: "فول الكسيح (5 علب)", price: 5 },
-                    { id: "f6", name: "حمص حب أو فاصولية حب 800غ (4 علب)", price: 5 },
-                    { id: "f7", name: "حمص حب أو فاصولية حب صغير (6 علب)", price: 5 },
-                    { id: "f8", name: "حمص الكسيح (3 علب)", price: 10 },
-                    { id: "f9", name: "لونا فاصولية حب بصلصة بندورة (6 علب)", price: 5 },
-                    { id: "f10", name: "خضار مجففة باذنجان/كوسا/بامية (2 كيس)", price: 5 },
-                    { id: "f11", name: "زعتر الدرة / الريان أحمر أو أخضر (1 كيس)", price: 5 },
-                    { id: "f12", name: "زعتر الناصر أخضر (3 أكياس)", price: 10 },
-                    { id: "f13", name: "بهارات علب (4 علب)", price: 10 },
-                    { id: "f14", name: "بهارات أظرف (1 ظرف)", price: 1 },
-                    { id: "f15", name: "مكعبات ماجي (3 علب)", price: 10 },
-                    { id: "f16", name: "ماجي بودرة تونسا (4 علب)", price: 10 },
-                    { id: "f17", name: "علب ماجي (2 علبة)", price: 5 }
+                    { id: "f1", price: 5, name: { ar: "تشكيلة محاشي معلبة الشهية (3 علب)", de: "Al Shahia Gefülltes Gemüse (3 Dosen)", tr: "Al Shahia Konserve Dolma Çeşitleri (3 Kutu)" } },
+                    { id: "f2", price: 5, name: { ar: "تونة كافة الأنواع (4 علب)", de: "Thunfisch alle Sorten (4 Dosen)", tr: "Ton Balığı Tüm Çeşitler (4 Kutu)" } },
+                    { id: "f3", price: 5, name: { ar: "سردين (6 علب)", de: "Sardinen (6 Dosen)", tr: "Sardalya Konservesi (6 Kutu)" } },
+                    { id: "f4", price: 5, name: { ar: "حمص وفول الدرة (6 علب)", de: "Durra Kichererbsen & Ful (6 Dosen)", tr: "Durra Humus ve Bakla (6 Kutu)" } },
+                    { id: "f5", price: 5, name: { ar: "فول الكسيح (5 علب)", de: "Kasih Ful Medames (5 Dosen)", tr: "Kasih Haşlanmış Bakla (5 Kutu)" } },
+                    { id: "f6", price: 5, name: { ar: "حمص حب أو فاصولية حب 800غ (4 علب)", de: "Kichererbsen / Bohnen 800g (4 Dosen)", tr: "Haşlanmış Nohut / Fasulye 800g (4 Kutu)" } },
+                    { id: "f7", price: 5, name: { ar: "حمص حب أو فاصولية حب صغير (6 علب)", de: "Kichererbsen / Bohnen Klein (6 Dosen)", tr: "Haşlanmış Nohut / Fasulye Küçük (6 Kutu)" } },
+                    { id: "f8", price: 10, name: { ar: "حمص الكسيح (3 علب)", de: "Kasih Hummus Dosen (3 Dosen)", tr: "Kasih Humus (3 Kutu)" } },
+                    { id: "f9", price: 5, name: { ar: "لونا فاصولية حب بصلصة بندورة (6 علب)", de: "Luna Bohnen in Tomatensoße (6 Dosen)", tr: "Luna Domates Soslu Fasulye (6 Kutu)" } },
+                    { id: "f10", price: 5, name: { ar: "خضار مجففة باذنجان/كوسا/بامية (2 كيس)", de: "Getrocknetes Gemüse Aubergine/Zucchini (2 Pack.)", tr: "Kurutulmuş Dolmalık Sebzeler (2 Paket)" } },
+                    { id: "f11", price: 5, name: { ar: "زعتر الدرة / الريان أحمر أو أخضر (1 كيس)", de: "Durra / Al Rayan Thymian Rot/Grün (1 Pack.)", tr: "Durra / Al Rayan Zahter Kırmızı/Yeşil (1 Paket)" } },
+                    { id: "f12", price: 10, name: { ar: "زعتر الناصر أخضر (3 أكياس)", de: "Al Nasser Grüner Thymian (3 Packungen)", tr: "Al Nasser Yeşil Zahter (3 Paket)" } },
+                    { id: "f13", price: 10, name: { ar: "بهارات علب (4 علب)", de: "Gewürze in Dosen (4 Dosen)", tr: "Kutu Baharat Çeşitleri (4 Kutu)" } },
+                    { id: "f14", price: 1, name: { ar: "بهارات أظرف (1 ظرف)", de: "Gewürzbeutel (1 Beutel)", tr: "Paket Baharat (1 Paket)" } },
+                    { id: "f15", price: 10, name: { ar: "مكعبات ماجي (3 علب)", de: "Maggi Brühwürfel (3 Packungen)", tr: "Maggi Bulyon Küpleri (3 Kutu)" } },
+                    { id: "f16", price: 10, name: { ar: "ماجي بودرة تونسا (4 علب)", de: "Tunsa Würzpulver (4 Dosen)", tr: "Tunsa Toz Bulyon (4 Kutu)" } },
+                    { id: "f17", price: 5, name: { ar: "علب ماجي (2 علبة)", de: "Maggi Würzboxen (2 Packungen)", tr: "Maggi Kutuları (2 Kutu)" } }
                 ]
             },
             {
-                section: "🍪 البسكويت، الحلويات، والتسالي",
-                type: "حلويات وبسكويت",
+                section: { ar: "🍪 البسكويت، الحلويات، والتسالي", de: "🍪 Kekse, Süßigkeiten & Snacks", tr: "🍪 Bisküvi, Tatlılar ve Atıştırmalıklar" },
+                type: { ar: "حلويات وبسكويت", de: "Süßigkeiten", tr: "Tatlı & Bisküvi" },
                 items: [
-                    { id: "s1", name: "جيلي أطفال (2 حبة)", price: 5 },
-                    { id: "s2", name: "مربى التين والمشمش (3 مرطبانات)", price: 10 },
-                    { id: "s3", name: "معمول كافة الأنواع أو راحة التوفيق (2 علبة)", price: 5 },
-                    { id: "s4", name: "برازق شامية أو بيتفور (1 علبة)", price: 5 },
-                    { id: "s5", name: "بسكوت بالتمر ديمة+ياسمين أو دينغو/الفاخر (3 علب)", price: 10 },
-                    { id: "s6", name: "بسكوت روبي أو تويست حجم كبير (3 علب)", price: 10 },
-                    { id: "s7", name: "تشكيلة بسكويت لافيتا/دانس/روبي/تويست (5 بكيتات)", price: 10 }
+                    { id: "s1", price: 5, name: { ar: "جيلي أطفال (2 حبة)", de: "Kinder-Gelee / Wackelpudding (2 Stk.)", tr: "Çocuk Jölesi (2 Adet)" } },
+                    { id: "s2", price: 10, name: { ar: "مربى التين والمشمش (3 مرطبانات)", de: "Feigen- & Aprikosenmarmelade (3 Gläser)", tr: "İncir ve Kayısı Reçeli (3 Kavanoz)" } },
+                    { id: "s3", price: 5, name: { ar: "معمول كافة الأنواع أو راحة التوفيق (2 علبة)", de: "Maamoul Gebäck oder Lokum (2 Boxen)", tr: "Mamul Çeşitleri veya Al Tawfiq Lokumu (2 Kutu)" } },
+                    { id: "s4", price: 5, name: { ar: "برازق شامية أو بيتفور (1 علبة)", de: "Barazek Sesamkekse oder Petit Four (1 Box)", tr: "Şam Barazek Kurabiyesi veya Petiför (1 Kutu)" } },
+                    { id: "s5", price: 10, name: { ar: "بسكوت بالتمر ديمة+ياسمين أو دينغو/الفاخر (3 علب)", de: "Dattelkekse Deemah/Dingo/Al Fakher (3 Boxen)", tr: "Hurmalı Bisküvi Deemah/Dingo/Al Fakher (3 Kutu)" } },
+                    { id: "s6", price: 10, name: { ar: "بسكوت روبي أو تويست حجم كبير (3 علب)", de: "Ruby oder Twist Kekse Groß (3 Packungen)", tr: "Ruby veya Twist Bisküvi Büyük Boy (3 Adet)" } },
+                    { id: "s7", price: 10, name: { ar: "تشكيلة بسكويت لافيتا/دانس/روبي/تويست (5 بكيتات)", de: "Keks-Mix Lavita/Dance/Ruby/Twist (5 Pack.)", tr: "Bisküvi Çeşitleri Lavita/Dance/Ruby/Twist (5 Paket)" } }
                 ]
             },
             {
-                section: "🧃 المشروبات، القهوة، والمخبوزات",
-                type: "مشروبات وقهوة",
+                section: { ar: "🧃 المشروبات، القهوة، والمخبوزات", de: "🧃 Getränke, Kaffee & Backwaren", tr: "🧃 İçecekler, Kahve ve Unlu Mamuller" },
+                type: { ar: "مشروبات وقهوة", de: "Getränke", tr: "İçecek & Kahve" },
                 items: [
-                    { id: "d1", name: "ماتركس مشروب غازي (6 علب)", price: 5 },
-                    { id: "d2", name: "طرد مشروب طاقة (24 قطعة)", price: 13 },
-                    { id: "d3", name: "طرد عصير توب جوس (1 طرد)", price: 6 },
-                    { id: "d4", name: "عصائر مركزة (3 قناني)", price: 10 },
-                    { id: "d5", name: "عرق سوس رمزي (1 ظرف)", price: 1 },
-                    { id: "d6", name: "بن الشامي 450غ أو بن الأديب 500غ (1 علبة)", price: 7.99 },
-                    { id: "d7", name: "قهوة ياهلا 12 ظرف (1 علبة)", price: 9 },
-                    { id: "d8", name: "شاي تركي سيلاني 1 كغ (1 باكت)", price: 4.99 },
-                    { id: "d9", name: "شاي محمود فرط (1 باكت)", price: 5.49 },
-                    { id: "d10", name: "خبز طازج تنور/صاج/كرواسون/معروك (1 ربطة)", price: 0.50 }
+                    { id: "d1", price: 5, name: { ar: "ماتركس مشروب غازي (6 علب)", de: "Matrix Erfrischungsgetränk (6 Dosen)", tr: "Matrix Gazlı İçecek (6 Kutu)" } },
+                    { id: "d2", price: 13, name: { ar: "طرد مشروب طاقة (24 قطعة)", de: "Energy-Drink Palette (24 Dosen)", tr: "Enerji İçeceği Kolisi (24 Adet)" } },
+                    { id: "d3", price: 6, name: { ar: "طرد عصير توب جوس (1 طرد)", de: "Top Juice Saft-Palette (1 Karton)", tr: "Top Juice Meyve Suyu Kolisi (1 Koli)" } },
+                    { id: "d4", price: 10, name: { ar: "عصائر مركزة (3 قناني)", de: "Fruchtsirup-Konzentrat (3 Flaschen)", tr: "Konsantre Meyve Suları (3 Şişe)" } },
+                    { id: "d5", price: 1, name: { ar: "عرق سوس رمزي (1 ظرف)", de: "Ramzi Süßholz-Getränkepulver (1 Beutel)", tr: "Ramzi Meyan Kökü Şerbeti (1 Paket)" } },
+                    { id: "d6", price: 7.99, name: { ar: "بن الشامي 450غ أو بن الأديب 500غ (1 علبة)", de: "Al Shami 450g oder Al Adeeb Kaffee 500g (1 Pack.)", tr: "Al Shami 450g veya Al Adeeb Kahve 500g (1 Kutu)" } },
+                    { id: "d7", price: 9, name: { ar: "قهوة ياهلا 12 ظرف (1 علبة)", de: "Ya Hala Kaffee 12 Beutel (1 Box)", tr: "Ya Hala Kahve 12'li Paket (1 Kutu)" } },
+                    { id: "d8", price: 4.99, name: { ar: "شاي تركي سيلاني 1 كغ (1 باكت)", de: "Türkischer Ceylon-Tee 1kg (1 Packung)", tr: "Türk Seylan Çayı 1 kg (1 Paket)" } },
+                    { id: "d9", price: 5.49, name: { ar: "شاي محمود فرط (1 باكت)", de: "Mahmood Loser Tee (1 Packung)", tr: "Mahmood Dökme Çay (1 Paket)" } },
+                    { id: "d10", price: 0.50, name: { ar: "خبز طازج تنور/صاج/كرواسون/معروك (1 ربطة)", de: "Frisches Fladenbrot / Croissant / Maarouk (1 Bund)", tr: "Taze Tandır / Sac Ekmeği / Kruvasan (1 Bağ)" } }
                 ]
             },
             {
-                section: "🍽️ الأدوات المنزلية والمنظفات",
-                type: "أدوات منزلية",
+                section: { ar: "🍽️ الأدوات المنزلية والمنظفات", de: "🍽️ Haushaltswaren & Reinigung", tr: "🍽️ Ev Eşyaları ve Temizlik Ürünleri" },
+                type: { ar: "أدوات منزلية", de: "Haushalt", tr: "Ev Eşyaları" },
                 items: [
-                    { id: "k1", name: "طقم فناجين مرة (1 طقم)", price: 4.99 },
-                    { id: "k2", name: "طقم كاسات شاي ثقيل 6 حبات (1 طقم)", price: 5 },
-                    { id: "k3", name: "طقم كاسات شاي خفيف 12 حبة (1 طقم)", price: 4 },
-                    { id: "k4", name: "إبريق شاي الجمل (1 كبير + 1 صغير)", price: 8 },
-                    { id: "k5", name: "صواني قزاز ذهبي وأسود", price: 17.50 },
-                    { id: "k6", name: "موقد غاز حديث", price: 10 },
-                    { id: "k7", name: "صابون غار (3 أكياس)", price: 10 },
-                    { id: "k8", name: "حرام B.B", price: 8 },
-                    { id: "k9", name: "رول سفر طعام (3 رولات)", price: 5 },
-                    { id: "k10", name: "عبوات غاز منزلي (3 عبوات)", price: 10 },
-                    { id: "k11", name: "غاز سفري صغير (3 عبوات)", price: 5 }
+                    { id: "k1", price: 4.99, name: { ar: "طقم فناجين مرة (1 طقم)", de: "Mokka-Tassen Set (1 Set)", tr: "Mırra Fincan Takımı (1 Takım)" } },
+                    { id: "k2", price: 5, name: { ar: "طقم كاسات شاي ثقيل 6 حبات (1 طقم)", de: "Schwere Teegläser 6 Stk. (1 Set)", tr: "Kalın Cam Çay Bardağı Takımı 6'lı (1 Takım)" } },
+                    { id: "k3", price: 4, name: { ar: "طقم كاسات شاي خفيف 12 حبة (1 طقم)", de: "Leichte Teegläser 12 Stk. (1 Set)", tr: "İnce Cam Çay Bardağı Takımı 12'li (1 Takım)" } },
+                    { id: "k4", price: 8, name: { ar: "إبريق شاي الجمل (1 كبير + 1 صغير)", de: "Al Jamal Teekannen-Set (Groß + Klein)", tr: "Deve Markalı Çaydanlık Takımı (Büyük + Küçük)" } },
+                    { id: "k5", price: 17.50, name: { ar: "صواني قزاز ذهبي وأسود", de: "Glastabletts Gold & Schwarz", tr: "Altın ve Siyah Detaylı Cam Tepsiler" } },
+                    { id: "k6", price: 10, name: { ar: "موقد غاز حديث", de: "Moderner Camping-Gaskocher", tr: "Modern Portatif Gaz Ocağı" } },
+                    { id: "k7", price: 10, name: { ar: "صابون غار (3 أكياس)", de: "Aleppo-Lorbeerseife (3 Packungen)", tr: "Defne Sabunu (3 Paket)" } },
+                    { id: "k8", price: 8, name: { ar: "حرام B.B", de: "B.B Kuscheldecke", tr: "B.B Battaniye" } },
+                    { id: "k9", price: 5, name: { ar: "رول سفر طعام (3 رولات)", de: "Einweg-Tischdecken Rolle (3 Rollen)", tr: "Kullan-At Sofra Bezi Rulosu (3 Rulo)" } },
+                    { id: "k10", price: 10, name: { ar: "عبوات غاز منزلي (3 عبوات)", de: "Gaskartuschen Haushalt (3 Stück)", tr: "Ev Tipi Gaz Tüpleri (3 Tüp)" } },
+                    { id: "k11", price: 5, name: { ar: "غاز سفري صغير (3 عبوات)", de: "Kleine Camping-Gaskartuschen (3 Stück)", tr: "Küçük Kamp Gaz Tüpü (3 Tüp)" } }
                 ]
             }
         ];
@@ -526,36 +645,77 @@
         const cart = {};
         const productLookup = {}; 
 
-        const container = document.getElementById("products-container");
+        // تهيئة السلة ومرجع المنتجات
         productsData.forEach(section => {
-            const secTitle = document.createElement("div");
-            secTitle.className = "section-title";
-            secTitle.innerText = section.section;
-            container.appendChild(secTitle);
-
-            const grid = document.createElement("div");
-            grid.className = "grid-container";
-
             section.items.forEach(item => {
                 cart[item.id] = 0;
-                productLookup[item.id] = item; 
-
-                const card = document.createElement("div");
-                card.className = "product-card";
-                card.innerHTML = `
-                    <div class="product-type">${section.type}</div>
-                    <div class="product-name">${item.name}</div>
-                    <div class="product-price">${item.price} €</div>
-                    <div class="qty-controls">
-                        <button class="qty-btn minus" onclick="updateQty('${item.id}', -1)">-</button>
-                        <span class="qty-display" id="qty-${item.id}">0</span>
-                        <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
-                    </div>
-                `;
-                grid.appendChild(card);
+                productLookup[item.id] = item;
             });
-            container.appendChild(grid);
         });
+
+        function renderProducts() {
+            const container = document.getElementById("products-container");
+            container.innerHTML = "";
+
+            productsData.forEach(section => {
+                const secTitle = document.createElement("div");
+                secTitle.className = "section-title";
+                secTitle.innerText = section.section[currentLang];
+                container.appendChild(secTitle);
+
+                const grid = document.createElement("div");
+                grid.className = "grid-container";
+
+                section.items.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "product-card";
+                    card.innerHTML = `
+                        <div class="product-type">${section.type[currentLang]}</div>
+                        <div class="product-name">${item.name[currentLang]}</div>
+                        <div class="product-price">${item.price} €</div>
+                        <div class="qty-controls">
+                            <button class="qty-btn minus" onclick="updateQty('${item.id}', -1)">-</button>
+                            <span class="qty-display" id="qty-${item.id}">${cart[item.id]}</span>
+                            <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+                container.appendChild(grid);
+            });
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = uiTranslations[lang];
+
+            // تحديث اتجاه الصفحة
+            document.documentElement.lang = lang;
+            document.documentElement.dir = t.dir;
+
+            // تحديث حالة أزرار اللغة
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${lang}`).classList.add('active');
+
+            // تحديث نصوص الواجهة
+            document.getElementById('store-title').innerHTML = t.title;
+            document.getElementById('store-hours').innerText = t.hours;
+            document.getElementById('map-btn').innerText = t.mapBtn;
+            document.getElementById('review-btn').innerText = t.reviewBtn;
+            document.getElementById('ticker-text').innerHTML = t.ticker;
+            document.getElementById('total-title').innerText = t.totalTitle;
+            document.getElementById('total-subtitle').innerText = t.totalSubtitle;
+            document.getElementById('special-requests').placeholder = t.placeholder;
+            document.getElementById('submit-btn').innerText = t.submitBtn;
+            document.getElementById('modal-title').innerText = t.modalTitle;
+            document.getElementById('close-modal-btn').innerText = t.closeModalBtn;
+
+            // إعادة رسم المنتجات باللغة المختارة مع الحفاظ على الكميات في السلة
+            renderProducts();
+            if (document.getElementById("cartModal").style.display === "flex") {
+                renderModalItems();
+            }
+        }
 
         function updateQty(id, change) {
             let newQty = cart[id] + change;
@@ -600,6 +760,7 @@
         }
 
         function renderModalItems() {
+            const t = uiTranslations[currentLang];
             modalList.innerHTML = "";
             let hasItems = false;
 
@@ -610,7 +771,7 @@
                     const row = document.createElement("div");
                     row.className = "modal-item-row";
                     row.innerHTML = `
-                        <div class="modal-item-name">${item.name} <br><span style="color:#e44d26; font-size:0.8rem;">${item.price} €</span></div>
+                        <div class="modal-item-name">${item.name[currentLang]} <br><span style="color:#e44d26; font-size:0.8rem;">${item.price} €</span></div>
                         <div class="qty-controls" style="width: 90px;">
                             <button class="qty-btn minus" style="width: 25px; height: 25px; font-size: 1rem;" onclick="updateQty('${id}', -1)">-</button>
                             <span class="qty-display" id="modal-qty-${id}" style="font-size: 1rem;">${cart[id]}</span>
@@ -622,12 +783,13 @@
             }
 
             if (!hasItems) {
-                modalList.innerHTML = `<div class="modal-empty">🛒 السلة فارغة حالياً</div>`;
+                modalList.innerHTML = `<div class="modal-empty">${t.emptyCart}</div>`;
             }
         }
 
         function sendWhatsApp() {
-            let text = "🛒 *قائمة مشترياتي (عروض العيد الوطني - ماركت النجوم):*\n\n";
+            const t = uiTranslations[currentLang];
+            let text = t.waHeader;
             let total = 0;
             let hasItems = false;
 
@@ -636,29 +798,32 @@
                     hasItems = true;
                     let item = productLookup[id];
                     let lineTotal = cart[id] * item.price;
-                    text += `▪️ ${item.name}\n   العدد: ${cart[id]} | السعر: ${lineTotal.toFixed(2)}€\n`;
+                    text += `▪️ ${item.name[currentLang]}\n   ${t.waQty}: ${cart[id]} | ${t.waPrice}: ${lineTotal.toFixed(2)}€\n`;
                     total += lineTotal;
                 }
             }
             
             const specialRequests = document.getElementById("special-requests").value.trim();
             if (specialRequests !== "") {
-                text += `\n📝 *طلبات خاصة:*\n${specialRequests}\n`;
+                text += `\n${t.waSpecial}\n${specialRequests}\n`;
             }
 
             if (!hasItems && specialRequests === "") {
-                alert("الرجاء اختيار منتج أو كتابة طلب خاص أولاً!");
+                alert(t.alertEmpty);
                 return;
             }
 
             if (total > 0) {
-                text += `\n💰 *المجموع النهائي: ${total.toFixed(2)} €*\n`;
+                text += `\n${t.waTotal} ${total.toFixed(2)} €*\n`;
             }
-            text += `\n📅 أوقات الدوام: من 10 صباحاً لـ 8 مساءً\n⭐ لا تنسَ تقييمنا على جوجل!`;
+            text += `\n${t.waFooter}`;
 
             let encodedText = encodeURIComponent(text);
             window.location.href = `https://wa.me/?text=${encodedText}`;
         }
+
+        // التشغيل الأولي باللغة العربية
+        renderProducts();
     </script>
 </body>
 </html>
