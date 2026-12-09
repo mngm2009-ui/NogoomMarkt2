@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>عروض ماركت النجوم</title>
+    <title>عروض العيد الوطني - ماركت النجوم</title>
     <style>
         * {
             box-sizing: border-box;
@@ -14,26 +14,30 @@
             margin: 0;
             padding: 0;
             background-color: #f4f7f6;
-            padding-bottom: 180px; /* تم التصغير لتناسب الفوتر الجديد */
+            padding-bottom: 185px;
         }
         
-        /* الترويسة والشعار */
+        /* الترويسة والشعار المضغوط (25% من الشاشة) */
         .header {
             background-color: #fff;
             text-align: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            padding: 10px 0 12px 0;
+            margin-bottom: 15px;
         }
         .header img {
-            width: 100%;
+            width: auto;
+            max-width: 85%;
+            max-height: 22vh; /* يأخذ حوالي 22% - 25% من ارتفاع شاشة الهاتف */
             height: auto;
+            margin: 0 auto;
             display: block;
+            object-fit: contain;
         }
         .header h1 {
             color: #123e73;
-            margin: 10px 0 5px 0;
-            font-size: 2rem;
+            margin: 6px 0 4px 0;
+            font-size: 1.6rem;
         }
         .header h1 span {
             color: #dca331;
@@ -42,48 +46,73 @@
             background: #fdfbf7;
             border: 1px solid #dca331;
             color: #123e73;
-            margin: 5px 15px;
-            padding: 8px;
+            margin: 4px 12px;
+            padding: 6px;
             border-radius: 8px;
             font-weight: bold;
-            font-size: 0.9rem;
+            font-size: 0.82rem;
         }
         .btn-link {
             display: block;
             text-decoration: none;
-            margin: 8px 15px;
-            padding: 10px;
+            margin: 6px 12px;
+            padding: 8px;
             border-radius: 8px;
             font-weight: bold;
-            font-size: 0.95rem;
+            font-size: 0.85rem;
             color: white;
         }
         .map-btn { background-color: #123e73; }
-        .review-btn { background-color: #4285F4; margin-top: 5px;}
+        .review-btn { background-color: #4285F4; margin-top: 5px; }
 
-        /* شبكة العروض */
+        /* الشريط الإخباري المتحرك */
+        .news-ticker-container {
+            background-color: #123e73;
+            color: #fff;
+            border-top: 2px solid #dca331;
+            border-bottom: 2px solid #dca331;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 8px 0;
+            margin-top: 10px;
+            position: relative;
+        }
+        .news-ticker-text {
+            display: inline-block;
+            padding-left: 100%;
+            font-weight: bold;
+            font-size: 0.88rem;
+            color: #fdfbf7;
+            animation: tickerScroll 22s linear infinite;
+        }
+        @keyframes tickerScroll {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* شبكة العروض (3 عروض في كل صف) */
         .section-title {
             background-color: #123e73;
             color: #fff;
-            padding: 10px 15px;
-            margin: 20px 15px 10px;
+            padding: 9px 12px;
+            margin: 18px 10px 8px;
             border-radius: 8px;
-            font-size: 1.05rem;
+            font-size: 0.95rem;
             border-right: 5px solid #dca331;
         }
         .grid-container {
             display: grid;
-            grid-template-columns: 1fr 1fr; 
-            gap: 10px;
-            padding: 0 15px;
+            grid-template-columns: repeat(3, 1fr); /* 3 أعمدة متساوية */
+            gap: 6px;
+            padding: 0 10px;
         }
         .product-card {
             background: #fff;
-            border: 1px solid #eee;
-            border-radius: 10px;
-            padding: 10px;
+            border: 1px solid #e6e6e6;
+            border-radius: 8px;
+            padding: 6px 5px;
             text-align: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -92,65 +121,73 @@
             background: #fdfbf7;
             color: #dca331;
             font-weight: bold;
-            padding: 4px;
-            border-radius: 5px;
-            margin-bottom: 8px;
-            font-size: 0.85rem;
+            padding: 2px 3px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            font-size: 0.68rem;
             border: 1px solid #f2e3c6;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .product-name {
-            font-size: 0.85rem;
+            font-size: 0.74rem;
             font-weight: bold;
-            color: #333;
+            color: #222;
+            line-height: 1.3;
             margin-bottom: 5px;
             flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .product-price {
             color: #e44d26;
             font-weight: bold;
-            font-size: 1.05rem;
-            margin-bottom: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
         }
         
-        /* أزرار التحكم بالكمية */
+        /* أزرار التحكم بالكمية متناسبة مع الـ 3 أعمدة */
         .qty-controls {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #f9f9f9;
-            border-radius: 8px;
-            padding: 4px;
+            background: #f4f6f8;
+            border-radius: 6px;
+            padding: 3px;
         }
         .qty-btn {
             background: #123e73;
             color: white;
             border: none;
-            width: 28px;
-            height: 28px;
-            border-radius: 5px;
-            font-size: 1.1rem;
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            font-size: 0.95rem;
             font-weight: bold;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 0;
         }
         .qty-btn.minus { background: #dc3545; }
         .qty-display {
-            font-size: 1rem;
+            font-size: 0.85rem;
             font-weight: bold;
-            width: 25px;
+            min-width: 18px;
         }
 
-        /* الفوتر الثابت (بعد التصغير) */
+        /* الفوتر الثابت */
         .sticky-footer {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
             background: #fff;
-            padding: 10px 15px;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            padding: 10px 12px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.12);
             border-top: 3px solid #dca331;
             z-index: 100;
         }
@@ -160,28 +197,28 @@
             align-items: center;
             background: #fdfbf7;
             border: 1px solid #dca331;
-            padding: 8px 12px;
+            padding: 7px 12px;
             border-radius: 8px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             cursor: pointer; 
             transition: background 0.2s;
         }
         .total-box:active { background: #f2e3c6; }
         .total-box-text { display: flex; flex-direction: column; }
-        .total-title { font-weight: bold; color: #123e73; font-size: 0.95rem; }
-        .total-subtitle { font-size: 0.75rem; color: #666; margin-top: 2px; }
-        .total-amount { font-size: 1.2rem; font-weight: bold; color: #28a745; }
+        .total-title { font-weight: bold; color: #123e73; font-size: 0.9rem; }
+        .total-subtitle { font-size: 0.72rem; color: #666; margin-top: 2px; }
+        .total-amount { font-size: 1.15rem; font-weight: bold; color: #28a745; }
         
         .special-requests {
             width: 100%;
             border: 1px solid #ccc;
             border-radius: 8px;
-            padding: 8px;
+            padding: 7px;
             font-family: inherit;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             resize: vertical;
-            min-height: 40px;
-            font-size: 0.85rem;
+            min-height: 38px;
+            font-size: 0.82rem;
         }
         .submit-btn {
             background-color: #25D366;
@@ -190,7 +227,7 @@
             width: 100%;
             padding: 10px;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: bold;
             cursor: pointer;
         }
@@ -255,11 +292,18 @@
         <div class="info-box">📍 Landstraße 11a, 63939 Wörth am Main</div>
         <a href="https://maps.app.goo.gl/qk8tGDsZNwhD27jPA?g_st=ic" class="btn-link map-btn" target="_blank">🗺️ للوصول عبر خرائط جوجل اضغط هنا</a>
         <a href="https://g.page/r/CRuUlDZTn_aIEBI/review" class="btn-link review-btn" target="_blank">⭐ فضلاً قيّمنا بـ 5 نجوم على جوجل</a>
+        
+        <!-- الشريط الإخباري المتحرك -->
+        <div class="news-ticker-container">
+            <div class="news-ticker-text">
+                🎉 أهلاً بكم في ماركت النجوم.. هذه العروض المميزة بمناسبة العيد الوطني (حتى نفاد الكمية) ✨ &nbsp;&nbsp;|&nbsp;&nbsp; 🛒 يمكنكم اختيار طلباتكم وإرسال السلة مباشرة لهاتفنا عبر الواتساب لنجهزها أو نحجزها لكم فوراً! 📲
+            </div>
+        </div>
     </div>
 
     <div id="products-container"></div>
 
-    <!-- الفوتر الثابت (المصغر) -->
+    <!-- الفوتر الثابت -->
     <div class="sticky-footer">
         <div class="total-box" onclick="openModal()">
             <div class="total-box-text">
@@ -271,7 +315,7 @@
         
         <textarea id="special-requests" class="special-requests" placeholder="📝 طلبات خاصة أو غير موجودة بالعروض؟"></textarea>
         
-        <button class="submit-btn" onclick="sendWhatsApp()">💾 حفظ كقائمة مشتريات (واتساب)</button>
+        <button class="submit-btn" onclick="sendWhatsApp()">💾 إرسال القائمة عبر واتساب للتجهيز / الحجز</button>
     </div>
 
     <!-- نافذة المراجعة -->
@@ -287,205 +331,194 @@
     </div>
 
     <script>
-        // بيانات العروض الجديدة كاملة
+        // بيانات عروض العيد الوطني المعتمدة بالكامل
         const productsData = [
             {
-                section: "🍚 الأرز، الحبوب، والمعكرونة",
+                section: "🔥 أقوى عروض العيد الوطني (الكمية محدودة)",
+                type: "عرض العيد",
+                items: [
+                    { id: "bf1", name: "بطانيات البابلز الفاخرة", price: 29.99 },
+                    { id: "bf2", name: "سجاد الفرزاتشي والراشيل (200×300 سم) ابتداءً من", price: 29.99 },
+                    { id: "bf3", name: "صدر ستانلس (وسط + كبير) قطعتين", price: 9.99 },
+                    { id: "bf4", name: "سمنة 4 لتر (السعد / الدرة / الأصيل)", price: 15.99 },
+                    { id: "bf5", name: "فول مدمس الشهية 400غ (8 علب)", price: 4.99 },
+                    { id: "bf6", name: "طرد فول مدمس الشهية كامل (24 علبة)", price: 11.99 },
+                    { id: "bf7", name: "رب البندورة الدرة 800غ (5 علب)", price: 9.99 },
+                    { id: "bf8", name: "مرتديلا سوومر 840غ (3 علب)", price: 9.99 },
+                    { id: "bf9", name: "ورق عنب فاكيوم الشهية 350غ (3 علب)", price: 9.99 },
+                    { id: "bf10", name: "ملوخية خير الشام 200غ (3 أكياس)", price: 4.99 },
+                    { id: "bf11", name: "ملوخية خيرات الشام سورية 400غ (2 كيس)", price: 9.99 },
+                    { id: "bf12", name: "ملوخية الشهية مكفولة 200غ (3 علب)", price: 9.99 },
+                    { id: "bf13", name: "خلطة فلافل 400غ داماس/شامينا/الأديب (2 حبة)", price: 4.99 },
+                    { id: "bf14", name: "مجمدات نسمة مشكّل (6 أكياس)", price: 9.99 },
+                    { id: "bf15", name: "كيس ناغتس أو شنيتزل (700غ)", price: 4.99 },
+                    { id: "bf16", name: "كيس قباقب أو كيس سمير (500غ)", price: 4.99 },
+                    { id: "bf17", name: "متة تاراغوي الجديدة (3 علب)", price: 4.99 },
+                    { id: "bf18", name: "متة خارطة (3 علب)", price: 5 },
+                    { id: "bf19", name: "قهوة الأديب 3بـ1 أو 2بـ1 (3 علب)", price: 9.99 },
+                    { id: "bf20", name: "قضامة بالسكر 500غ (3 أكياس)", price: 9.99 },
+                    { id: "bf21", name: "فحم ايسكاب / النسر / 27 / الزراق (3 علب)", price: 11.99 },
+                    { id: "bf22", name: "فحم ايسكاب / النسر / 27 / الزراق (4 علب)", price: 15 },
+                    { id: "bf23", name: "محارم معطرة سوفتلايف 100 قطعة (4 علب)", price: 9.99 },
+                    { id: "bf24", name: "أكياس فريزر للحمة والخضار (2 رول)", price: 1.00 }
+                ]
+            },
+            {
+                section: "🍚 قسم الأرز، الحبوب، والمعكرونة",
                 type: "أرز وحبوب",
                 items: [
-                    { id: "r1", name: "رز بسمتي هابو/طيبة/العائلة/دانة", price: 10 },
-                    { id: "r2", name: "رز مصري معدنلي / الريان (5 كغ)", price: 9 },
-                    { id: "r3", name: "رز مصري الشهية / صنوايت", price: 7 },
-                    { id: "r4", name: "برغل خشن / وسط / ناعم (3 أكياس)", price: 5 },
-                    { id: "r5", name: "براغل / برغل مع شعيرية / برغل بني الدرة (3 أكياس)", price: 5 },
-                    { id: "r6", name: "شعيرية هابو (3 أكياس)", price: 5 },
-                    { id: "r7", name: "حمص حب / فاصولية حب 1 كغ (2 كيس)", price: 5 },
-                    { id: "r8", name: "عدس / كسكس (3 أكياس)", price: 5 },
-                    { id: "r9", name: "شعيرية تركية 1 كغ (3 أكياس)", price: 5 },
-                    { id: "r10", name: "شعيرية تركية 0.5 كغ (6 أكياس)", price: 5 },
-                    { id: "r11", name: "معكرونة هابو (6 أكياس)", price: 5 },
-                    { id: "r12", name: "معكرونة إيراني (5 علب)", price: 10 },
-                    { id: "r13", name: "خلطة فلافل داماس أو شامية أو الأديب (2 علبة)", price: 4.99 },
-                    { id: "r14", name: "خلطة فلافل البستان (3 علب)", price: 5 },
-                    { id: "r15", name: "كرتونة إندومي", price: 12 }
+                    { id: "r1", name: "رز بسمتي هابو / طيبة / العائلة / دانة (1 كيس)", price: 10 },
+                    { id: "r2", name: "رز مصري معدنلي / الريان 5 كغ (1 كيس)", price: 9 },
+                    { id: "r3", name: "رز مصري الشهية (1 كيس)", price: 7 },
+                    { id: "r4", name: "برغل خشن/وسط/ناعم/بني الدرة/شعيرية (3 أكياس)", price: 5 },
+                    { id: "r5", name: "شعيرية هابو (3 أكياس)", price: 5 },
+                    { id: "r6", name: "حمص حب / فاصولية حب 1 كغ (2 كيس)", price: 5 },
+                    { id: "r7", name: "عدس / كسكس (3 أكياس)", price: 5 },
+                    { id: "r8", name: "شعيرية تركية 1 كغ (3 أكياس)", price: 5 },
+                    { id: "r9", name: "شعيرية تركية 0.5 كغ (6 أكياس)", price: 5 },
+                    { id: "r10", name: "معكرونة هابو (6 أكياس)", price: 5 },
+                    { id: "r11", name: "معكرونة إيراني (5 علب)", price: 10 },
+                    { id: "r12", name: "خلطة فلافل البستان 200غ (3 علب)", price: 5 },
+                    { id: "r13", name: "كرتونة إندومي (1 كرتونة)", price: 12 }
                 ]
             },
             {
                 section: "🧀 الأجبان، البيض، والمجمدات",
-                type: "أجبان ومجمدات",
+                type: "أجبان وبيض",
                 items: [
-                    { id: "c1", name: "شنتزل دجاج أو ناغتس (700 غ)", price: 6 },
-                    { id: "c2", name: "جبنة الدانة جدل (400 غ)", price: 4 },
-                    { id: "c3", name: "جبنة الدانة خيوط (400 غ)", price: 4 },
-                    { id: "c4", name: "طبق بيض قياس L", price: 6 },
-                    { id: "c5", name: "بامية / فول / بازيلا ومجمدات أخرى (5 أكياس)", price: 10 },
-                    { id: "c6", name: "بامية مجمدة 750 غ (3 أكياس)", price: 10 }
+                    { id: "c1", name: "جبنة الدانة جدل 400غ (1 علبة)", price: 4 },
+                    { id: "c2", name: "جبنة الدانة خيوط 400غ (1 علبة)", price: 4 },
+                    { id: "c3", name: "طبق بيض قياس M", price: 5 },
+                    { id: "c4", name: "بامية مجمدة 750غ (3 أكياس)", price: 10 }
                 ]
             },
             {
                 section: "🛢️ الزيوت والسمنة",
                 type: "زيوت وسمنة",
                 items: [
-                    { id: "o1", name: "سمنة هنا مصرية (1 كغ)", price: 5 },
-                    { id: "o2", name: "سمنة السعد (1 لتر)", price: 5 },
-                    { id: "o3", name: "سمنة السعد (2 لتر)", price: 9 },
-                    { id: "o4", name: "سمنة السعد (4 لتر)", price: 17 },
-                    { id: "o5", name: "سمنة الأصيل (1 لتر)", price: 6 },
-                    { id: "o6", name: "سمنة الأصيل (2 لتر)", price: 11 },
-                    { id: "o7", name: "سمنة الأصيل (4 لتر)", price: 18 },
-                    { id: "o8", name: "سمنة الدرة (1 لتر)", price: 5 },
-                    { id: "o9", name: "سمنة الدرة (2 لتر)", price: 9 },
-                    { id: "o10", name: "سمنة الدرة (4 لتر)", price: 17 },
-                    { id: "o11", name: "سمنة خانم 1 كغ (1 علبة)", price: 13 },
-                    { id: "o12", name: "سمنة خانم 1 كغ (2 علبة)", price: 25 },
-                    { id: "o13", name: "زيت زيتون الفصول الأربعة", price: 8.99 },
-                    { id: "o14", name: "زيت زيتون هابو", price: 8 }
+                    { id: "o1", name: "سمنة هنا مصرية 1 كغ (1 علبة)", price: 5 },
+                    { id: "o2", name: "سمنة السعد أو الدرة (1 لتر)", price: 5 },
+                    { id: "o3", name: "سمنة السعد أو الدرة (2 لتر)", price: 9 },
+                    { id: "o4", name: "سمنة الأصيل (1 لتر)", price: 6 },
+                    { id: "o5", name: "سمنة الأصيل (2 لتر)", price: 11 },
+                    { id: "o6", name: "سمنة خانم 1 كغ (1 علبة)", price: 13 },
+                    { id: "o7", name: "سمنة خانم 1 كغ (2 علبة)", price: 25 },
+                    { id: "o8", name: "زيت زيتون الفصول الأربعة (1 قنينة)", price: 8.99 },
+                    { id: "o9", name: "زيت زيتون هابو (1 قنينة)", price: 8 }
                 ]
             },
             {
-                section: "🫒 الزيتون والمخللات",
+                section: "🫒 قسم الزيتون والمخللات",
                 type: "زيتون ومخلل",
                 items: [
-                    { id: "v1", name: "زيتون أخضر خيرات الشام 2 كغ (سطل)", price: 9.99 },
+                    { id: "v1", name: "زيتون أخضر خيرات الشام 2 كغ (1 سطل)", price: 9.99 },
                     { id: "v2", name: "زيتون الفصول أسود كلاماتا 1 كغ (2 علبة)", price: 10 },
-                    { id: "v3", name: "زيتون الفصول أسود كلاماتا 600 غ (2 علبة)", price: 5 },
-                    { id: "v4", name: "زيتون الفصول أخضر محشي 600 غ (2 علبة)", price: 5 },
-                    { id: "v5", name: "زيتون الفصول 600 غ (4 علب)", price: 10 },
-                    { id: "v6", name: "سلطة زيتون درة 675 غ (3 علب)", price: 10 },
-                    { id: "v7", name: "سلطة زيتون درة 325 غ (2 علبة)", price: 5 },
-                    { id: "v8", name: "زيتون الدرة أخضر 1.3 كغ (2 مرطبان)", price: 10 },
-                    { id: "v9", name: "زيتون أخضر 2.8 كغ (سطل)", price: 10 },
-                    { id: "v10", name: "زيتون أخضر شمسين 1 كغ (3 علب)", price: 10 },
-                    { id: "v11", name: "زيتون داماس 1 كغ (3 علب)", price: 10 },
-                    { id: "v12", name: "زيتون شهية سطل أخضر حد 1.5 كغ", price: 8 },
-                    { id: "v13", name: "زيتون الشهية سطل أسود عطون 1.5 كغ", price: 9 },
-                    { id: "v14", name: "مخللات حجم كبير 2800 غ", price: 5 },
-                    { id: "v15", name: "مخللات حجم وسط 1 كغ (3 مرطبان)", price: 10 },
-                    { id: "v16", name: "مخللات حجم صغير (5 مرطبان)", price: 10 }
+                    { id: "v3", name: "زيتون الفصول كلاماتا أو محشي 600غ (2 علبة)", price: 5 },
+                    { id: "v4", name: "زيتون الفصول 600غ (4 علب)", price: 10 },
+                    { id: "v5", name: "سلطة زيتون درة 675غ (3 علب)", price: 10 },
+                    { id: "v6", name: "سلطة زيتون درة 325غ (2 علبة)", price: 5 },
+                    { id: "v7", name: "زيتون الدرة أخضر 1.3 كغ (2 مرطبان)", price: 10 },
+                    { id: "v8", name: "زيتون أخضر 2.8 كغ (1 سطل)", price: 10 },
+                    { id: "v9", name: "زيتون أخضر شمسين أو داماس 1 كغ (3 علب)", price: 10 },
+                    { id: "v10", name: "زيتون شهية سطل أخضر حد 1.5 كغ", price: 8 },
+                    { id: "v11", name: "زيتون الشهية سطل أسود عطون 1.5 كغ", price: 9 },
+                    { id: "v12", name: "مخللات حجم كبير 2800غ (1 مرطبان)", price: 5 },
+                    { id: "v13", name: "مخللات حجم وسط 1 كغ (3 مرطبانات)", price: 10 },
+                    { id: "v14", name: "مخللات حجم صغير (5 مرطبانات)", price: 10 }
                 ]
             },
             {
-                section: "🥩 المرتديلا",
-                type: "مرتديلا",
+                section: "🥩 المرتديلا، الطحينة، والصلصات",
+                type: "مرتديلا وصلصات",
                 items: [
-                    { id: "m1", name: "مرتديلا الراعي 840 غ (2 علبة)", price: 9 },
-                    { id: "m2", name: "مرتديلا الراعي 200 غ (4 علب)", price: 5 },
-                    { id: "m3", name: "مرتديلا الراعي 380 غ (5 علب)", price: 10 },
-                    { id: "m4", name: "مرتديلا زوان 850 غ (2 علبة)", price: 10 },
-                    { id: "m5", name: "مرتديلا سومر 850 غ (2 علبة)", price: 9 },
-                    { id: "m6", name: "مرتديلا سومر 340 غ (5 علب)", price: 10 },
-                    { id: "m7", name: "مرتديلا هنا 200 غ (3 علب)", price: 5 },
-                    { id: "m8", name: "مرتديلا هنا 340 غ (2 علبة)", price: 5 },
-                    { id: "m9", name: "مرتديلا هنا 850 غ (2 علبة)", price: 10 }
+                    { id: "m1", name: "مرتديلا الراعي 840غ (2 علبة)", price: 9 },
+                    { id: "m2", name: "مرتديلا الراعي 380غ (5 علب)", price: 10 },
+                    { id: "m3", name: "مرتديلا الراعي 200غ (4 علب)", price: 5 },
+                    { id: "m4", name: "مرتديلا زوان أو هنا 850غ (2 علبة)", price: 10 },
+                    { id: "m5", name: "مرتديلا هنا 840غ (2 علبة)", price: 10 },
+                    { id: "m6", name: "مرتديلا سومر 340غ (5 علب)", price: 10 },
+                    { id: "m7", name: "مرتديلا هنا مدور 200غ (4 علب)", price: 5 },
+                    { id: "m8", name: "مرتديلا هنا 340غ (2 علبة)", price: 5 },
+                    { id: "m9", name: "طحينة الفصول الأربعة / داماس 400غ (3 علب)", price: 5 },
+                    { id: "m10", name: "طحينة الشهية 800غ (2 علبة)", price: 10 },
+                    { id: "m11", name: "حلاوة الدرة 700غ (1 علبة)", price: 5 },
+                    { id: "m12", name: "حمص ناعم الكسيح (3 علب)", price: 10 },
+                    { id: "m13", name: "حمص بالطحينة داماس / شتورة (4 علب)", price: 5 },
+                    { id: "m14", name: "دبس رمان درة صغير (3 قناني)", price: 5 },
+                    { id: "m15", name: "شطة رنا كبير (2 حبة)", price: 5 },
+                    { id: "m16", name: "شطة رنا وسط (4 حبات)", price: 5 },
+                    { id: "m17", name: "شطة رنا صغير (6 حبات)", price: 5 },
+                    { id: "m18", name: "شطة الفصول الأربعة وسط (5 حبات)", price: 5 },
+                    { id: "m19", name: "شطة الفصول الأربعة صغير (2 حبة)", price: 1 }
                 ]
             },
             {
-                section: "🥜 المكسرات، الشطة، والحلاوة",
-                type: "متنوعات",
-                items: [
-                    { id: "n1", name: "بزر ميال (5 كغ)", price: 18 },
-                    { id: "n2", name: "بزر ميال (3 كغ)", price: 14 },
-                    { id: "n3", name: "تخليطة سوبر مالح / مدخن (3 كغ)", price: 40 },
-                    { id: "n4", name: "شيبس ديربي (3 أكياس)", price: 10 },
-                    { id: "n5", name: "دبس رمان درة صغير (5 قناني)", price: 10 },
-                    { id: "n6", name: "شطة رنا كبير (2 حبة)", price: 5 },
-                    { id: "n7", name: "شطة رنا وسط (4 حبات)", price: 5 },
-                    { id: "n8", name: "شطة رنا صغير (6 حبات)", price: 5 },
-                    { id: "n9", name: "شطة الفصول الأربعة وسط (5 حبات)", price: 5 },
-                    { id: "n10", name: "شطة الفصول الأربعة صغير (2 حبة)", price: 1 },
-                    { id: "n11", name: "طحينة الفصول / داماس (3 علب)", price: 5 },
-                    { id: "n12", name: "طحينة الشهية 800 غ (2 علبة)", price: 10 },
-                    { id: "n13", name: "حلاوة الدرة (700 غ)", price: 5 },
-                    { id: "n14", name: "حمص ناعم الكسيح (3 علب)", price: 10 },
-                    { id: "n15", name: "حمص بالطحينة داماس/شتورة (4 علب)", price: 5 }
-                ]
-            },
-            {
-                section: "🥫 البقوليات والأسماك المعلبة",
-                type: "معلبات",
+                section: "🥫 المعلبات، البقوليات، والبهارات",
+                type: "معلبات وبهار",
                 items: [
                     { id: "f1", name: "تشكيلة محاشي معلبة الشهية (3 علب)", price: 5 },
                     { id: "f2", name: "تونة كافة الأنواع (4 علب)", price: 5 },
                     { id: "f3", name: "سردين (6 علب)", price: 5 },
                     { id: "f4", name: "حمص وفول الدرة (6 علب)", price: 5 },
                     { id: "f5", name: "فول الكسيح (5 علب)", price: 5 },
-                    { id: "f6", name: "فول الشهية (8 علب)", price: 5 },
-                    { id: "f7", name: "حمص حب 800 غ (4 علب)", price: 5 },
-                    { id: "f8", name: "حمص حب صغير (6 علب)", price: 5 },
-                    { id: "f9", name: "حمص الكسيح (3 علب)", price: 10 },
-                    { id: "f10", name: "فاصولية حب 800 غ (4 علب)", price: 5 },
-                    { id: "f11", name: "فاصولية حب صغير (6 علب)", price: 5 },
-                    { id: "f12", name: "لونا فاصولية حب بصلصة (6 علب)", price: 5 },
-                    { id: "f13", name: "خضار مجففة محفرة (2 كيس)", price: 5 }
+                    { id: "f6", name: "حمص حب أو فاصولية حب 800غ (4 علب)", price: 5 },
+                    { id: "f7", name: "حمص حب أو فاصولية حب صغير (6 علب)", price: 5 },
+                    { id: "f8", name: "حمص الكسيح (3 علب)", price: 10 },
+                    { id: "f9", name: "لونا فاصولية حب بصلصة بندورة (6 علب)", price: 5 },
+                    { id: "f10", name: "خضار مجففة باذنجان/كوسا/بامية (2 كيس)", price: 5 },
+                    { id: "f11", name: "زعتر الدرة / الريان أحمر أو أخضر (1 كيس)", price: 5 },
+                    { id: "f12", name: "زعتر الناصر أخضر (3 أكياس)", price: 10 },
+                    { id: "f13", name: "بهارات علب (4 علب)", price: 10 },
+                    { id: "f14", name: "بهارات أظرف (1 ظرف)", price: 1 },
+                    { id: "f15", name: "مكعبات ماجي (3 علب)", price: 10 },
+                    { id: "f16", name: "ماجي بودرة تونسا (4 علب)", price: 10 },
+                    { id: "f17", name: "علب ماجي (2 علبة)", price: 5 }
                 ]
             },
             {
-                section: "🍪 البسكويت، الزعتر، والبهارات",
-                type: "حلويات وبهار",
+                section: "🍪 البسكويت، الحلويات، والتسالي",
+                type: "حلويات وبسكويت",
                 items: [
-                    { id: "s1", name: "جيلي أطفال (4 حبات)", price: 10 },
-                    { id: "s2", name: "مربى التين والمشمش (3 مرطبان)", price: 10 },
-                    { id: "s3", name: "معمول كافة الأنواع (2 علبة)", price: 5 },
-                    { id: "s4", name: "برازق أو بيتفور شامية", price: 5 },
-                    { id: "s5", name: "بسكوت ديمة/ياسمين (3 علب)", price: 10 },
-                    { id: "s6", name: "بسكوت دينغو / الفاخر (3 علب)", price: 10 },
-                    { id: "s7", name: "تشكيلة بسكويت (5 بكيتات)", price: 10 },
-                    { id: "s8", name: "راحة التوفيق (2 علبة)", price: 5 },
-                    { id: "s9", name: "زعتر الأسرة (3 أكياس)", price: 5 },
-                    { id: "s10", name: "زعتر الدرة/الريان (1 كيس)", price: 5 },
-                    { id: "s11", name: "زعتر الناصر أخضر (3 أكياس)", price: 10 },
-                    { id: "s12", name: "بهارات علب (4 علب)", price: 10 },
-                    { id: "s13", name: "بهارات أظرف (1 ظرف)", price: 1 },
-                    { id: "s14", name: "مكعبات ماجي (3 علب)", price: 10 },
-                    { id: "s15", name: "ماجي بودرة تونسا (4 علب)", price: 10 }
+                    { id: "s1", name: "جيلي أطفال (2 حبة)", price: 5 },
+                    { id: "s2", name: "مربى التين والمشمش (3 مرطبانات)", price: 10 },
+                    { id: "s3", name: "معمول كافة الأنواع أو راحة التوفيق (2 علبة)", price: 5 },
+                    { id: "s4", name: "برازق شامية أو بيتفور (1 علبة)", price: 5 },
+                    { id: "s5", name: "بسكوت بالتمر ديمة+ياسمين أو دينغو/الفاخر (3 علب)", price: 10 },
+                    { id: "s6", name: "بسكوت روبي أو تويست حجم كبير (3 علب)", price: 10 },
+                    { id: "s7", name: "تشكيلة بسكويت لافيتا/دانس/روبي/تويست (5 بكيتات)", price: 10 }
                 ]
             },
             {
-                section: "🧃 المشروبات، الشاي، والقهوة",
-                type: "مشروبات",
+                section: "🧃 المشروبات، القهوة، والمخبوزات",
+                type: "مشروبات وقهوة",
                 items: [
                     { id: "d1", name: "ماتركس مشروب غازي (6 علب)", price: 5 },
                     { id: "d2", name: "طرد مشروب طاقة (24 قطعة)", price: 13 },
-                    { id: "d3", name: "طرد عصير توب جوس", price: 6 },
+                    { id: "d3", name: "طرد عصير توب جوس (1 طرد)", price: 6 },
                     { id: "d4", name: "عصائر مركزة (3 قناني)", price: 10 },
-                    { id: "d5", name: "عرق سوس رمزي", price: 1 },
-                    { id: "d6", name: "بن الشامي (450 غ)", price: 7.99 },
-                    { id: "d7", name: "بن الأديب (500 غ)", price: 7.99 },
-                    { id: "d8", name: "قهوة ياهلا (12 ظرف)", price: 9 },
-                    { id: "d9", name: "شاي تركي سيلاني 1 كغ", price: 4.99 },
-                    { id: "d10", name: "شاي محمود فرط", price: 5.49 },
-                    { id: "d11", name: "متة (3 علب)", price: 5 },
-                    { id: "h1", name: "خبز (1 ربطة)", price: 0.50 }
+                    { id: "d5", name: "عرق سوس رمزي (1 ظرف)", price: 1 },
+                    { id: "d6", name: "بن الشامي 450غ أو بن الأديب 500غ (1 علبة)", price: 7.99 },
+                    { id: "d7", name: "قهوة ياهلا 12 ظرف (1 علبة)", price: 9 },
+                    { id: "d8", name: "شاي تركي سيلاني 1 كغ (1 باكت)", price: 4.99 },
+                    { id: "d9", name: "شاي محمود فرط (1 باكت)", price: 5.49 },
+                    { id: "d10", name: "خبز طازج تنور/صاج/كرواسون/معروك (1 ربطة)", price: 0.50 }
                 ]
             },
             {
-                section: "🍽️ الأدوات المنزلية والضيافة",
+                section: "🍽️ الأدوات المنزلية والمنظفات",
                 type: "أدوات منزلية",
                 items: [
-                    { id: "k1", name: "طقم فناجين مرة", price: 4.99 },
-                    { id: "k2", name: "طقم كاسات شاي (6 حبات)", price: 5 },
-                    { id: "k3", name: "طقم كاسات شاي (12 حبة)", price: 4 },
-                    { id: "k4", name: "طقم كاسات (6 قطع)", price: 8 },
-                    { id: "k5", name: "طقم كاسات (10 قطع)", price: 8 },
-                    { id: "k6", name: "إبريق شاي الجمل (كبير + صغير)", price: 8 },
-                    { id: "k7", name: "طقم صواني (3 قطع)", price: 17 },
-                    { id: "k8", name: "طقم صواني (قطعتين)", price: 15 },
-                    { id: "k9", name: "صواني قزاز ذهبي وأسود", price: 17.50 },
-                    { id: "k10", name: "موقد غاز حديث", price: 10 }
-                ]
-            },
-            {
-                section: "🧻 المستلزمات والمفروشات",
-                type: "منزليات",
-                items: [
-                    { id: "h2", name: "صابون غار (2 كيس)", price: 10 },
-                    { id: "h3", name: "حرام B.B", price: 8 },
-                    { id: "h4", name: "محارم معطرة (2 بكيت)", price: 5 },
-                    { id: "h5", name: "فحم 27 (3 علب)", price: 12 },
-                    { id: "h6", name: "فحم 27 (4 علب)", price: 15 },
-                    { id: "h7", name: "رول سفر طعام (3 رولات)", price: 5 },
-                    { id: "h8", name: "عبوات غاز منزلي (3 عبوات)", price: 10 },
-                    { id: "h9", name: "عبوات غاز سفري صغيرة (3 عبوات)", price: 5 }
+                    { id: "k1", name: "طقم فناجين مرة (1 طقم)", price: 4.99 },
+                    { id: "k2", name: "طقم كاسات شاي ثقيل 6 حبات (1 طقم)", price: 5 },
+                    { id: "k3", name: "طقم كاسات شاي خفيف 12 حبة (1 طقم)", price: 4 },
+                    { id: "k4", name: "إبريق شاي الجمل (1 كبير + 1 صغير)", price: 8 },
+                    { id: "k5", name: "صواني قزاز ذهبي وأسود", price: 17.50 },
+                    { id: "k6", name: "موقد غاز حديث", price: 10 },
+                    { id: "k7", name: "صابون غار (3 أكياس)", price: 10 },
+                    { id: "k8", name: "حرام B.B", price: 8 },
+                    { id: "k9", name: "رول سفر طعام (3 رولات)", price: 5 },
+                    { id: "k10", name: "عبوات غاز منزلي (3 عبوات)", price: 10 },
+                    { id: "k11", name: "غاز سفري صغير (3 عبوات)", price: 5 }
                 ]
             }
         ];
@@ -594,7 +627,7 @@
         }
 
         function sendWhatsApp() {
-            let text = "🛒 *قائمة مشترياتي من ماركت النجوم:*\n\n";
+            let text = "🛒 *قائمة مشترياتي (عروض العيد الوطني - ماركت النجوم):*\n\n";
             let total = 0;
             let hasItems = false;
 
