@@ -14,12 +14,12 @@
             margin: 0;
             padding: 0;
             background-color: #f4f7f6;
-            padding-bottom: 185px;
+            padding-bottom: 190px;
         }
 
         /* شريط اختيار اللغة في الأعلى */
         .lang-bar {
-            background-color: #123e73;
+            background-color: #0e2f56;
             padding: 8px 10px;
             display: flex;
             justify-content: center;
@@ -27,12 +27,12 @@
             position: sticky;
             top: 0;
             z-index: 200;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
         }
         .lang-btn {
-            background: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.12);
             color: #fff;
-            border: 1px solid rgba(255,255,255,0.3);
+            border: 1px solid rgba(255,255,255,0.25);
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
@@ -41,10 +41,10 @@
             transition: all 0.2s;
         }
         .lang-btn.active {
-            background: #dca331;
-            color: #123e73;
-            border-color: #dca331;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #f3d078, #dca331);
+            color: #0e2f56;
+            border-color: #f3d078;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
         }
         
         /* الترويسة والشعار المضغوط (25% من الشاشة) */
@@ -53,7 +53,7 @@
             text-align: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             padding: 10px 0 12px 0;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
         .header img {
             width: auto;
@@ -130,14 +130,145 @@
             100% { transform: translateX(-100%); }
         }
 
+        /* شريط البحث السريع */
+        .search-wrapper {
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #dca331;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            background: #fff;
+            color: #123e73;
+            font-weight: bold;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .search-input::placeholder {
+            color: #888;
+            font-weight: normal;
+        }
+
+        /* شبكة الأقسام (الإطارات الذهبية الفاخرة) */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 0 12px;
+        }
+        .category-shield {
+            background: radial-gradient(circle at center, #184b87 0%, #0b2442 100%);
+            border: 2px solid #dca331;
+            border-radius: 14px;
+            padding: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(11, 36, 66, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            position: relative;
+        }
+        .category-shield:active {
+            transform: scale(0.97);
+        }
+        .category-shield-inner {
+            border: 1.5px solid #f3d078;
+            border-radius: 10px;
+            padding: 14px 8px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.15) 100%);
+        }
+        /* زخارف الزوايا الذهبية */
+        .category-shield-inner::before,
+        .category-shield-inner::after {
+            content: "✦";
+            color: #f3d078;
+            font-size: 0.75rem;
+            position: absolute;
+            opacity: 0.85;
+        }
+        .category-shield-inner::before { top: 4px; left: 6px; }
+        .category-shield-inner::after { bottom: 4px; right: 6px; }
+
+        .cat-icon {
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+        }
+        .cat-title {
+            color: #f3d078;
+            font-weight: bold;
+            font-size: 0.92rem;
+            line-height: 1.35;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+            margin-bottom: 6px;
+        }
+        .cat-count {
+            background: rgba(220, 163, 49, 0.2);
+            color: #fff;
+            border: 1px solid rgba(243, 208, 120, 0.5);
+            font-size: 0.72rem;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        /* زر عرض الكل */
+        .show-all-wrapper {
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
+        .show-all-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #123e73, #0b2442);
+            color: #f3d078;
+            border: 2px solid #dca331;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+
+        /* شريط العودة للأقسام */
+        .back-bar {
+            padding: 0 10px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 8px;
+        }
+        .back-btn {
+            flex: 1;
+            background-color: #dca331;
+            color: #0e2f56;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
         /* شبكة العروض (3 عروض في كل صف) */
         .section-title {
-            background-color: #123e73;
-            color: #fff;
-            padding: 9px 12px;
-            margin: 18px 10px 8px;
+            background: linear-gradient(90deg, #123e73, #0b2442);
+            color: #f3d078;
+            padding: 10px 12px;
+            margin: 12px 10px 8px;
             border-radius: 8px;
             font-size: 0.95rem;
+            font-weight: bold;
+            border: 1px solid #dca331;
         }
         html[dir="rtl"] .section-title { border-right: 5px solid #dca331; }
         html[dir="ltr"] .section-title { border-left: 5px solid #dca331; }
@@ -219,6 +350,17 @@
             font-size: 0.85rem;
             font-weight: bold;
             min-width: 18px;
+        }
+
+        /* تذييل البيانات القانونية Impressum */
+        .impressum-footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #666;
+            padding: 18px 15px 10px;
+            margin-top: 20px;
+            border-top: 1px solid #ddd;
+            line-height: 1.5;
         }
 
         /* الفوتر الثابت */
@@ -322,6 +464,13 @@
         }
         .modal-item-name { font-size: 0.85rem; font-weight: bold; flex-grow: 1; padding: 0 8px; }
         .modal-empty { text-align: center; color: #888; padding: 20px 0; font-weight: bold; font-size: 0.9rem;}
+        .no-results {
+            text-align: center;
+            padding: 25px 15px;
+            color: #666;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
     </style>
 </head>
 <body>
@@ -350,7 +499,19 @@
         </div>
     </div>
 
-    <div id="products-container"></div>
+    <!-- شريط البحث السريع -->
+    <div class="search-wrapper">
+        <input type="text" id="search-input" class="search-input" placeholder="🔍 ابحث عن أي منتج (مثلاً: سمنة، رز، بيض، متة)..." oninput="handleSearch()">
+    </div>
+
+    <!-- منطقة عرض الأقسام أو المنتجات -->
+    <div id="main-content"></div>
+
+    <!-- البيانات القانونية Impressum -->
+    <div class="impressum-footer" id="impressum-text">
+        <strong>AL NOGOOM MARKT</strong> • Landstraße 11a, 63939 Wörth am Main, Deutschland<br>
+        Tel / WhatsApp: +49 167 39007728 • Öffnungszeiten: Mo–Sa 10:00–20:00 Uhr
+    </div>
 
     <!-- الفوتر الثابت -->
     <div class="sticky-footer">
@@ -381,6 +542,7 @@
 
     <script>
         let currentLang = 'ar';
+        let selectedCategoryIndex = null; // null = شاشة الأقسام، 'all' = كل العروض، رقم = قسم محدد
 
         const uiTranslations = {
             ar: {
@@ -390,6 +552,11 @@
                 mapBtn: '🗺️ للوصول عبر خرائط جوجل اضغط هنا',
                 reviewBtn: '⭐ فضلاً قيّمنا بـ 5 نجوم على جوجل',
                 ticker: '🎉 أهلاً بكم في ماركت النجوم.. هذه العروض المميزة بمناسبة العيد الوطني (حتى نفاد الكمية) ✨ &nbsp;&nbsp;|&nbsp;&nbsp; 🛒 يمكنكم اختيار طلباتكم وإرسال السلة مباشرة لهاتفنا عبر الواتساب لنجهزها أو نحجزها لكم فوراً! 📲',
+                searchPlaceholder: '🔍 ابحث عن أي منتج (مثلاً: سمنة، رز، بيض، متة)...',
+                showAllBtn: '📋 عرض جميع العروض دفعة واحدة (116 عرض)',
+                backBtn: '⬅️ العودة إلى قائمة الأقسام',
+                offerCountWord: 'عرض',
+                noResults: '❌ لم يتم العثور على منتج مطابق لبحثك',
                 totalTitle: 'مجموع القائمة:',
                 totalSubtitle: '🛒 اضغط للمراجعة والتعديل',
                 placeholder: '📝 طلبات خاصة أو غير موجودة بالعروض؟',
@@ -412,6 +579,11 @@
                 mapBtn: '🗺️ Route über Google Maps starten',
                 reviewBtn: '⭐ Bitte bewerten Sie uns mit 5 Sternen auf Google',
                 ticker: '🎉 Willkommen im Al Nogoom Markt! Exklusive Angebote zum Nationalfeiertag (solange der Vorrat reicht) ✨ &nbsp;&nbsp;|&nbsp;&nbsp; 🛒 Wählen Sie Ihre Artikel aus und senden Sie den Warenkorb per WhatsApp zur sofortigen Vorbereitung oder Reservierung! 📲',
+                searchPlaceholder: '🔍 Produkt suchen (z.B. Ghee, Reis, Eier, Mate)...',
+                showAllBtn: '📋 Alle Angebote auf einen Blick anzeigen (116 Artikel)',
+                backBtn: '⬅️ Zurück zu den Kategorien',
+                offerCountWord: 'Angebote',
+                noResults: '❌ Keine passenden Produkte gefunden',
                 totalTitle: 'Gesamtsumme:',
                 totalSubtitle: '🛒 Tippen zum Prüfen & Bearbeiten',
                 placeholder: '📝 Sonderwünsche oder Artikel nicht in der Liste?',
@@ -434,6 +606,11 @@
                 mapBtn: '🗺️ Google Haritalar ile Yol Tarifi Al',
                 reviewBtn: '⭐ Lütfen Google\'da bize 5 yıldız verin',
                 ticker: '🎉 Al Nogoom Markt\'a Hoş Geldiniz! Milli Bayram\'a özel dev indirimler (stoklarla sınırlıdır) ✨ &nbsp;&nbsp;|&nbsp;&nbsp; 🛒 Ürünlerinizi seçip sepetinizi WhatsApp üzerinden bize gönderin, hemen hazırlayalım veya ayıralım! 📲',
+                searchPlaceholder: '🔍 Ürün ara (ör. Sade yağ, pirinç, yumurta, mate)...',
+                showAllBtn: '📋 Tüm İndirimleri Tek Listede Gör (116 Ürün)',
+                backBtn: '⬅️ Kategorilere Geri Dön',
+                offerCountWord: 'Ürün',
+                noResults: '❌ Aramanızla eşleşen ürün bulunamadı',
                 totalTitle: 'Toplam Tutar:',
                 totalSubtitle: '🛒 İncelemek ve düzenlemek için dokunun',
                 placeholder: '📝 Özel istekleriniz veya listede olmayan ürünler?',
@@ -453,6 +630,8 @@
 
         const productsData = [
             {
+                icon: "🔥",
+                shortTitle: { ar: "أقوى عروض العيد الوطني", de: "Top Nationalfeiertag-Angebote", tr: "En Güçlü Bayram İndirimleri" },
                 section: { ar: "🔥 أقوى عروض العيد الوطني (الكمية محدودة)", de: "🔥 Top-Angebote zum Nationalfeiertag (Limitiert)", tr: "🔥 En Güçlü Milli Bayram İndirimleri (Sınırlı Stok)" },
                 type: { ar: "عرض العيد", de: "Top-Angebot", tr: "Bayram Fırsatı" },
                 items: [
@@ -483,6 +662,8 @@
                 ]
             },
             {
+                icon: "🍚",
+                shortTitle: { ar: "الأرز، الحبوب، والمعكرونة", de: "Reis, Hülsenfrüchte & Pasta", tr: "Pirinç, Bakliyat ve Makarna" },
                 section: { ar: "🍚 قسم الأرز، الحبوب، والمعكرونة", de: "🍚 Reis, Hülsenfrüchte & Nudeln", tr: "🍚 Pirinç, Bakliyat ve Makarna Reyonu" },
                 type: { ar: "أرز وحبوب", de: "Reis & Nudeln", tr: "Pirinç & Bakliyat" },
                 items: [
@@ -502,6 +683,8 @@
                 ]
             },
             {
+                icon: "🧀",
+                shortTitle: { ar: "الأجبان، البيض، والمجمدات", de: "Käse, Eier & Tiefkühlkost", tr: "Peynir, Yumurta ve Dondurulmuş" },
                 section: { ar: "🧀 الأجبان، البيض، والمجمدات", de: "🧀 Käse, Eier & Tiefkühlkost", tr: "🧀 Peynir, Yumurta ve Dondurulmuş Ürünler" },
                 type: { ar: "أجبان وبيض", de: "Käse & Eier", tr: "Peynir & Yumurta" },
                 items: [
@@ -512,6 +695,8 @@
                 ]
             },
             {
+                icon: "🛢️",
+                shortTitle: { ar: "الزيوت والسمنة", de: "Öle & Butterschmalz", tr: "Sıvı Yağlar ve Sade Yağ" },
                 section: { ar: "🛢️ الزيوت والسمنة", de: "🛢️ Öle & Butterschmalz (Ghee)", tr: "🛢️ Sıvı Yağlar ve Sade Yağlar" },
                 type: { ar: "زيوت وسمنة", de: "Öl & Ghee", tr: "Yağ Çeşitleri" },
                 items: [
@@ -527,6 +712,8 @@
                 ]
             },
             {
+                icon: "🫒",
+                shortTitle: { ar: "الزيتون والمخللات", de: "Oliven & Eingelegtes", tr: "Zeytin ve Turşu" },
                 section: { ar: "🫒 قسم الزيتون والمخللات", de: "🫒 Oliven & Eingelegtes (Pickles)", tr: "🫒 Zeytin ve Turşu Reyonu" },
                 type: { ar: "زيتون ومخلل", de: "Oliven & Pickles", tr: "Zeytin & Turşu" },
                 items: [
@@ -547,6 +734,8 @@
                 ]
             },
             {
+                icon: "🥩",
+                shortTitle: { ar: "المرتديلا، الطحينة، والصلصات", de: "Mortadella, Tahini & Soßen", tr: "Salam, Tahin ve Soslar" },
                 section: { ar: "🥩 المرتديلا، الطحينة، والصلصات", de: "🥩 Mortadella, Tahini & Soßen", tr: "🥩 Salam, Tahin ve Soslar" },
                 type: { ar: "مرتديلا وصلصات", de: "Wurst & Soßen", tr: "Salam & Sos" },
                 items: [
@@ -572,6 +761,8 @@
                 ]
             },
             {
+                icon: "🥫",
+                shortTitle: { ar: "المعلبات، البقوليات، والبهارات", de: "Konserven, Hülsenfrüchte & Gewürze", tr: "Konserveler, Bakliyat ve Baharat" },
                 section: { ar: "🥫 المعلبات، البقوليات، والبهارات", de: "🥫 Konserven, Hülsenfrüchte & Gewürze", tr: "🥫 Konserveler, Bakliyat ve Baharatlar" },
                 type: { ar: "معلبات وبهار", de: "Konserven", tr: "Konserve & Baharat" },
                 items: [
@@ -595,6 +786,8 @@
                 ]
             },
             {
+                icon: "🍪",
+                shortTitle: { ar: "البسكويت، الحلويات، والتسالي", de: "Kekse, Süßigkeiten & Snacks", tr: "Bisküvi, Tatlılar ve Atıştırmalık" },
                 section: { ar: "🍪 البسكويت، الحلويات، والتسالي", de: "🍪 Kekse, Süßigkeiten & Snacks", tr: "🍪 Bisküvi, Tatlılar ve Atıştırmalıklar" },
                 type: { ar: "حلويات وبسكويت", de: "Süßigkeiten", tr: "Tatlı & Bisküvi" },
                 items: [
@@ -608,6 +801,8 @@
                 ]
             },
             {
+                icon: "🧃",
+                shortTitle: { ar: "المشروبات، القهوة، والمخبوزات", de: "Getränke, Kaffee & Backwaren", tr: "İçecekler, Kahve ve Unlu Mamuller" },
                 section: { ar: "🧃 المشروبات، القهوة، والمخبوزات", de: "🧃 Getränke, Kaffee & Backwaren", tr: "🧃 İçecekler, Kahve ve Unlu Mamuller" },
                 type: { ar: "مشروبات وقهوة", de: "Getränke", tr: "İçecek & Kahve" },
                 items: [
@@ -624,6 +819,8 @@
                 ]
             },
             {
+                icon: "🍽️",
+                shortTitle: { ar: "الأدوات المنزلية والمنظفات", de: "Haushaltswaren & Reinigung", tr: "Ev Eşyaları ve Temizlik Ürünleri" },
                 section: { ar: "🍽️ الأدوات المنزلية والمنظفات", de: "🍽️ Haushaltswaren & Reinigung", tr: "🍽️ Ev Eşyaları ve Temizlik Ürünleri" },
                 type: { ar: "أدوات منزلية", de: "Haushalt", tr: "Ev Eşyaları" },
                 items: [
@@ -645,7 +842,6 @@
         const cart = {};
         const productLookup = {}; 
 
-        // تهيئة السلة ومرجع المنتجات
         productsData.forEach(section => {
             section.items.forEach(item => {
                 cart[item.id] = 0;
@@ -653,56 +849,152 @@
             });
         });
 
-        function renderProducts() {
-            const container = document.getElementById("products-container");
-            container.innerHTML = "";
+        function renderView() {
+            const main = document.getElementById("main-content");
+            const t = uiTranslations[currentLang];
+            const searchQuery = document.getElementById("search-input").value.trim().toLowerCase();
+            main.innerHTML = "";
 
-            productsData.forEach(section => {
+            // 1. إذا كان هناك بحث نشط، اعرض نتائج البحث مباشرة
+            if (searchQuery !== "") {
+                const backBar = document.createElement("div");
+                backBar.className = "back-bar";
+                backBar.innerHTML = `<button class="back-btn" onclick="clearSearch()">${t.backBtn}</button>`;
+                main.appendChild(backBar);
+
+                let matchCount = 0;
+                const grid = document.createElement("div");
+                grid.className = "grid-container";
+
+                productsData.forEach(section => {
+                    section.items.forEach(item => {
+                        const matchAr = item.name.ar.toLowerCase().includes(searchQuery);
+                        const matchDe = item.name.de.toLowerCase().includes(searchQuery);
+                        const matchTr = item.name.tr.toLowerCase().includes(searchQuery);
+
+                        if (matchAr || matchDe || matchTr) {
+                            matchCount++;
+                            grid.appendChild(createProductCard(item, section.type[currentLang]));
+                        }
+                    });
+                });
+
+                if (matchCount === 0) {
+                    main.innerHTML += `<div class="no-results">${t.noResults}</div>`;
+                } else {
+                    main.appendChild(grid);
+                }
+                return;
+            }
+
+            // 2. إذا لم يتم اختيار قسم، اعرض الإطارات الذهبية للأقسام العشرة
+            if (selectedCategoryIndex === null) {
+                const showAllDiv = document.createElement("div");
+                showAllDiv.className = "show-all-wrapper";
+                showAllDiv.innerHTML = `<button class="show-all-btn" onclick="openCategory('all')">${t.showAllBtn}</button>`;
+                main.appendChild(showAllDiv);
+
+                const catGrid = document.createElement("div");
+                catGrid.className = "categories-grid";
+
+                productsData.forEach((section, index) => {
+                    const shield = document.createElement("div");
+                    shield.className = "category-shield";
+                    shield.onclick = () => openCategory(index);
+                    shield.innerHTML = `
+                        <div class="category-shield-inner">
+                            <div class="cat-icon">${section.icon}</div>
+                            <div class="cat-title">${section.shortTitle[currentLang]}</div>
+                            <div class="cat-count">${section.items.length} ${t.offerCountWord}</div>
+                        </div>
+                    `;
+                    catGrid.appendChild(shield);
+                });
+
+                main.appendChild(catGrid);
+                return;
+            }
+
+            // 3. إذا تم اختيار قسم محدد أو "عرض الكل"
+            const backBar = document.createElement("div");
+            backBar.className = "back-bar";
+            backBar.innerHTML = `<button class="back-btn" onclick="goBackToCategories()">${t.backBtn}</button>`;
+            main.appendChild(backBar);
+
+            const sectionsToRender = selectedCategoryIndex === 'all' 
+                ? productsData 
+                : [productsData[selectedCategoryIndex]];
+
+            sectionsToRender.forEach(section => {
                 const secTitle = document.createElement("div");
                 secTitle.className = "section-title";
                 secTitle.innerText = section.section[currentLang];
-                container.appendChild(secTitle);
+                main.appendChild(secTitle);
 
                 const grid = document.createElement("div");
                 grid.className = "grid-container";
 
                 section.items.forEach(item => {
-                    const card = document.createElement("div");
-                    card.className = "product-card";
-                    card.innerHTML = `
-                        <div class="product-type">${section.type[currentLang]}</div>
-                        <div class="product-name">${item.name[currentLang]}</div>
-                        <div class="product-price">${item.price} €</div>
-                        <div class="qty-controls">
-                            <button class="qty-btn minus" onclick="updateQty('${item.id}', -1)">-</button>
-                            <span class="qty-display" id="qty-${item.id}">${cart[item.id]}</span>
-                            <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
-                        </div>
-                    `;
-                    grid.appendChild(card);
+                    grid.appendChild(createProductCard(item, section.type[currentLang]));
                 });
-                container.appendChild(grid);
+
+                main.appendChild(grid);
             });
+        }
+
+        function createProductCard(item, typeLabel) {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.innerHTML = `
+                <div class="product-type">${typeLabel}</div>
+                <div class="product-name">${item.name[currentLang]}</div>
+                <div class="product-price">${item.price} €</div>
+                <div class="qty-controls">
+                    <button class="qty-btn minus" onclick="updateQty('${item.id}', -1)">-</button>
+                    <span class="qty-display" id="qty-${item.id}">${cart[item.id]}</span>
+                    <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                </div>
+            `;
+            return card;
+        }
+
+        function openCategory(index) {
+            selectedCategoryIndex = index;
+            renderView();
+            document.getElementById("search-input").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function goBackToCategories() {
+            selectedCategoryIndex = null;
+            renderView();
+        }
+
+        function handleSearch() {
+            renderView();
+        }
+
+        function clearSearch() {
+            document.getElementById("search-input").value = "";
+            selectedCategoryIndex = null;
+            renderView();
         }
 
         function setLanguage(lang) {
             currentLang = lang;
             const t = uiTranslations[lang];
 
-            // تحديث اتجاه الصفحة
             document.documentElement.lang = lang;
             document.documentElement.dir = t.dir;
 
-            // تحديث حالة أزرار اللغة
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById(`btn-${lang}`).classList.add('active');
 
-            // تحديث نصوص الواجهة
             document.getElementById('store-title').innerHTML = t.title;
             document.getElementById('store-hours').innerText = t.hours;
             document.getElementById('map-btn').innerText = t.mapBtn;
             document.getElementById('review-btn').innerText = t.reviewBtn;
             document.getElementById('ticker-text').innerHTML = t.ticker;
+            document.getElementById('search-input').placeholder = t.searchPlaceholder;
             document.getElementById('total-title').innerText = t.totalTitle;
             document.getElementById('total-subtitle').innerText = t.totalSubtitle;
             document.getElementById('special-requests').placeholder = t.placeholder;
@@ -710,8 +1002,7 @@
             document.getElementById('modal-title').innerText = t.modalTitle;
             document.getElementById('close-modal-btn').innerText = t.closeModalBtn;
 
-            // إعادة رسم المنتجات باللغة المختارة مع الحفاظ على الكميات في السلة
-            renderProducts();
+            renderView();
             if (document.getElementById("cartModal").style.display === "flex") {
                 renderModalItems();
             }
@@ -721,7 +1012,8 @@
             let newQty = cart[id] + change;
             if (newQty >= 0) {
                 cart[id] = newQty;
-                document.getElementById(`qty-${id}`).innerText = newQty;
+                const qtyEl = document.getElementById(`qty-${id}`);
+                if (qtyEl) qtyEl.innerText = newQty;
                 
                 const modalQtyDisplay = document.getElementById(`modal-qty-${id}`);
                 if (modalQtyDisplay) {
@@ -819,11 +1111,11 @@
             text += `\n${t.waFooter}`;
 
             let encodedText = encodeURIComponent(text);
-            window.location.href = `https://wa.me/?text=${encodedText}`;
+            window.location.href = `https://wa.me/4916739007728?text=${encodedText}`;
         }
 
-        // التشغيل الأولي باللغة العربية
-        renderProducts();
+        // التشغيل الأولي بعرض الأقسام
+        renderView();
     </script>
 </body>
 </html>
