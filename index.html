@@ -527,6 +527,20 @@
         .special-requests{border-radius:16px;font-family:inherit}
         .modal-content{border-radius:24px;border-top:4px solid var(--gold)}
         .impressum-footer{background:var(--navy900);color:var(--sky)}
+
+        /* شريط سفلي قصير: مجموع + طلب خاص + واتساب بسطر واحد */
+        body{padding-bottom:92px}
+        .sticky-footer{padding:8px 10px calc(8px + env(safe-area-inset-bottom));max-height:15vh}
+        .footer-bar{display:flex;gap:8px;align-items:stretch;max-width:980px;margin:0 auto}
+        .footer-bar .total-box{flex:1.15;margin:0;padding:6px 14px;border-radius:999px;background:var(--cream);border:1.5px solid var(--gold)}
+        .footer-bar .total-subtitle{display:none}
+        .footer-bar .total-title{font-size:.82rem}
+        .footer-bar .total-amount{font-size:1.2rem}
+        .note-btn{flex:.6;background:transparent;border:1.5px solid var(--gold);color:var(--gold-light);border-radius:999px;font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer;padding:6px 4px}
+        .note-btn.has-note{background:var(--gold);color:var(--navy800)}
+        .footer-bar .submit-btn{flex:1.1;width:auto;padding:8px 10px;font-size:.95rem}
+        .special-requests{display:none;position:absolute;bottom:calc(100% + 8px);left:10px;right:10px;width:auto;margin:0;min-height:68px;background:#fff;border:2px solid var(--gold);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:101;font-size:.95rem;padding:12px}
+        .sticky-footer.open .special-requests{display:block}
         @media(min-width:760px){.categories-grid{grid-template-columns:repeat(3,1fr)}}
     </style>
 </head>
@@ -573,18 +587,19 @@
     </div>
 
     <!-- الفوتر الثابت -->
-    <div class="sticky-footer">
-        <div class="total-box" onclick="openModal()">
-            <div class="total-box-text">
-                <span class="total-title" id="total-title">مجموع القائمة:</span>
-                <span class="total-subtitle" id="total-subtitle">🛒 اضغط للمراجعة والتعديل</span>
+    <div class="sticky-footer" id="sticky-footer">
+        <textarea id="special-requests" class="special-requests" placeholder="📝 طلبات خاصة أو غير موجودة بالعروض؟" oninput="markSpecial()"></textarea>
+        <div class="footer-bar">
+            <div class="total-box" onclick="openModal()">
+                <div class="total-box-text">
+                    <span class="total-title" id="total-title">مجموع القائمة:</span>
+                    <span class="total-subtitle" id="total-subtitle">🛒 اضغط للمراجعة والتعديل</span>
+                </div>
+                <span class="total-amount" id="total-price">0.00 €</span>
             </div>
-            <span class="total-amount" id="total-price">0.00 €</span>
+            <button class="note-btn" id="note-btn" onclick="toggleSpecial()">✎ طلب خاص</button>
+            <button class="submit-btn" id="submit-btn" onclick="sendWhatsApp()">إرسال واتساب</button>
         </div>
-        
-        <textarea id="special-requests" class="special-requests" placeholder="📝 طلبات خاصة أو غير موجودة بالعروض؟"></textarea>
-        
-        <button class="submit-btn" id="submit-btn" onclick="sendWhatsApp()">💾 إرسال القائمة عبر واتساب للتجهيز / الحجز</button>
     </div>
 
     <!-- نافذة المراجعة -->
@@ -620,7 +635,8 @@
                 totalTitle: 'مجموع القائمة:',
                 totalSubtitle: '🛒 اضغط للمراجعة والتعديل',
                 placeholder: '📝 طلبات خاصة أو غير موجودة بالعروض؟',
-                submitBtn: '💾 إرسال القائمة عبر واتساب للتجهيز / الحجز',
+                submitBtn: 'إرسال واتساب',
+                noteBtn: '✎ طلب خاص',
                 modalTitle: '🛒 مراجعة القائمة',
                 closeModalBtn: 'إغلاق ومتابعة التسوق',
                 emptyCart: '🛒 السلة فارغة حالياً',
@@ -648,7 +664,8 @@
                 totalTitle: 'Gesamtsumme:',
                 totalSubtitle: '🛒 Tippen zum Prüfen & Bearbeiten',
                 placeholder: '📝 Sonderwünsche oder Artikel nicht in der Liste?',
-                submitBtn: '💾 Einkaufsliste per WhatsApp senden',
+                submitBtn: 'Per WhatsApp senden',
+                noteBtn: '✎ Sonderwunsch',
                 modalTitle: '🛒 Warenkorb prüfen',
                 closeModalBtn: 'Schließen & weiter einkaufen',
                 emptyCart: '🛒 Ihr Warenkorb ist derzeit leer',
@@ -676,7 +693,8 @@
                 totalTitle: 'Toplam Tutar:',
                 totalSubtitle: '🛒 İncelemek ve düzenlemek için dokunun',
                 placeholder: '📝 Özel istekleriniz veya listede olmayan ürünler?',
-                submitBtn: '💾 Listeyi Hazırlık / Rezervasyon İçin WhatsApp\'a Gönder',
+                submitBtn: 'WhatsApp ile Gönder',
+                noteBtn: '✎ Özel İstek',
                 modalTitle: '🛒 Sepeti İncele',
                 closeModalBtn: 'Kapat ve Alışverişe Devam Et',
                 emptyCart: '🛒 Sepetiniz şu anda boş',
@@ -1042,6 +1060,7 @@
             document.getElementById('total-subtitle').innerText = t.totalSubtitle;
             document.getElementById('special-requests').placeholder = t.placeholder;
             document.getElementById('submit-btn').innerText = t.submitBtn;
+            document.getElementById('note-btn').innerText = t.noteBtn;
             document.getElementById('modal-title').innerText = t.modalTitle;
             document.getElementById('close-modal-btn').innerText = t.closeModalBtn;
 
@@ -1081,6 +1100,15 @@
         const modal = document.getElementById("cartModal");
         const modalList = document.getElementById("modal-items-list");
 
+        function toggleSpecial() {
+            const footer = document.getElementById('sticky-footer');
+            footer.classList.toggle('open');
+            if (footer.classList.contains('open')) document.getElementById('special-requests').focus();
+        }
+        function markSpecial() {
+            const has = document.getElementById('special-requests').value.trim().length > 0;
+            document.getElementById('note-btn').classList.toggle('has-note', has);
+        }
         function openModal() {
             renderModalItems();
             modal.style.display = "flex";
